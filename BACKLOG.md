@@ -21,7 +21,8 @@ Prioritised for: the user's latest wish.
 ## Open
 
 ### F-011 – Publish on cleanup.trythis.one
-Status: waiting for the owner (2026-11-19): the secret `CLOUDFLARE_API_TOKEN` is missing in this repo, see HANDOFF.md Next steps. The DNS workflow is in place; no DNS record and no `CNAME` file yet.
+Status: changed 2026-11-30 (from trythis-infra; the owner's decision): this repo does **not** change DNS. The record `cleanup` → `badbagel47.github.io` (DNS only) is created from BadBagel47/trythis-infra (its F-009, file `dns/trythis.one.json`), and no project token gets DNS rights, so this repo needs no `CLOUDFLARE_API_TOKEN`. Left here: add the `CNAME` file first (so the GitHub Pages site claims the name before the DNS record exists), then remove this repo's own DNS workflow (`.github/workflows/dns.yml`, `dns/`, `tools/cloudflare-dns.py`; git history keeps them), and once trythis-infra reports the record live, tick "Enforce HTTPS" and check the page.
+Earlier status (2026-11-19): the secret `CLOUDFLARE_API_TOKEN` was missing; the DNS workflow was in place.
 Priority: High
 The user (2026-11-19): "Vi lägger den på cleanup.trythis.one".
 - Agent: add a `CNAME` file containing `cleanup.trythis.one` to the repo root. With "Deploy from a branch" that is what sets the custom domain for GitHub Pages; https://badbagel47.github.io/cleanup/ then redirects to the new address. Update the publishing section in HANDOFF.md and the link in README.md.

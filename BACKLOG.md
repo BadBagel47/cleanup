@@ -14,14 +14,15 @@ The user's additions during the first run (2026-11-18):
 
 Prioritised for: the user's latest wish.
 
-- **A** – strong model, medium level – Own address cleanup.trythis.one – waits for the owner's one-time action
-  - F-011 – Create the DNS record from a workflow with the owner's Cloudflare token, then point GitHub Pages at cleanup.trythis.one and check the page and HTTPS there
-  - Approved 2026-11-19 with the recommendation ("Kör A rek"): DNS only (grey cloud); the owner's yes covers creating this one DNS record.
+- **A** – strong model, medium level – Own address cleanup.trythis.one – waits for the owner's answer
+  - F-011 – Add the `CNAME` file so GitHub Pages serves cleanup.trythis.one, then check the page and HTTPS once trythis-infra has created the DNS record
+  - Question (F-011): add the `CNAME` file now, or once the DNS record exists? Recommendation: once the record exists. From the moment the file is in, the github.io address sends visitors to cleanup.trythis.one, and that name does not resolve yet (checked 2026-11-30), so the page would be unreachable until trythis-infra creates the record.
 
 ## Open
 
 ### F-011 – Publish on cleanup.trythis.one
 Status: changed 2026-11-30 (from trythis-infra; the owner's decision): this repo does **not** change DNS. The record `cleanup` → `badbagel47.github.io` (DNS only) is created from BadBagel47/trythis-infra (its F-009, file `dns/trythis.one.json`), and no project token gets DNS rights, so this repo needs no `CLOUDFLARE_API_TOKEN`. Left here: add the `CNAME` file first (so the GitHub Pages site claims the name before the DNS record exists), then remove this repo's own DNS workflow (`.github/workflows/dns.yml`, `dns/`, `tools/cloudflare-dns.py`; git history keeps them), and once trythis-infra reports the record live, tick "Enforce HTTPS" and check the page.
+Done here 2026-11-30: this repo's own DNS workflow (`.github/workflows/dns.yml`, `dns/`, `tools/cloudflare-dns.py`) is removed. A last run of it, started by mistake on 2026-11-30 before the change was seen, stopped at the missing token; nothing was changed at Cloudflare. Left: the `CNAME` file (timing question in Proposed runs), then check the page and HTTPS.
 Earlier status (2026-11-19): the secret `CLOUDFLARE_API_TOKEN` was missing; the DNS workflow was in place.
 Priority: High
 The user (2026-11-19): "Vi lägger den på cleanup.trythis.one".

@@ -14,12 +14,13 @@ A web page that cleans text from messy input into plain text ("tvätta text"). R
 - 2026-11-18: First version built and on `main` (F-001 to F-005, F-007): 40 cleaning rules with a setting each, before/after view with line numbers, change log, selection marks with character details, glass theme, remembered settings.
 - 2026-11-18: Verified with the tests (`npm test`) and in Chromium on desktop size, phone size (iPhone 13 emulation, touch) and with keyboard only. Not tried on a real phone, and not in Safari or Firefox.
 - 2026-11-18: Published on GitHub Pages: https://badbagel47.github.io/cleanup/ (F-006), checked in Chromium at desktop and phone size.
+- 2026-11-30: DNS records for trythis.one are made from BadBagel47/trythis-infra, never from this repo (owner's decision, relayed from trythis-infra).
 - 2026-11-19: The page moves to cleanup.trythis.one (the owner: "Vi lägger den på cleanup.trythis.one"). The DNS record is DNS only (grey cloud), pointing straight at GitHub Pages, so GitHub issues the certificate; the Sweden-only rule on trythis.one does not apply to this page, which the owner accepted (F-011, "Kör A rek").
 - 2026-11-18: Emoji are kept by default (F-009), and the five rules that are off by default have their own group last in the settings (D-010). Published and checked.
 
 ## Next steps
 
-1. F-011 stopped, waiting for the owner: the secret `CLOUDFLARE_API_TOKEN` is missing in this repo. When it is added, run the workflow "DNS records at Cloudflare" again (it can be started by hand), check that cleanup.trythis.one resolves to GitHub, then add the `CNAME` file (`cleanup.trythis.one`) to the repo root, update the address in HANDOFF.md and README.md, and check the page over HTTP and, once GitHub has the certificate, HTTPS. The owner then ticks "Enforce HTTPS".
+1. F-011: DNS for cleanup.trythis.one comes from BadBagel47/trythis-infra (owner's decision 2026-11-30); this repo changes no DNS and needs no Cloudflare token. Left here: add the `CNAME` file (`cleanup.trythis.one`) to the repo root, at the time the owner chooses (see BACKLOG.md), update the address in this file and README.md, check the page over HTTP and then HTTPS, and the owner ticks "Enforce HTTPS".
 
 ## Publishing
 
@@ -47,6 +48,7 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 - 2026-11-18: Fonts are served from the repo, not from Google Fonts. The background scenes from the example page are not used (unknown licence).
 - 2026-11-18: All cleaning rules are on by default (the user: "Aktivera alla rensningsval som standard"), except four that delete real letters or the paragraph structure: everything outside basic ASCII, accents, remove all empty lines, join broken lines. The user confirmed these stay off (D-008).
 - 2026-11-18: The rules that are off by default get their own group last in the settings, "Stronger clean-up (off by default)", Emoji included (D-010, approved with the recommendation).
+- 2026-11-30: DNS records for trythis.one are made from BadBagel47/trythis-infra, never from this repo (owner's decision, relayed from trythis-infra).
 - 2026-11-19: The page moves to cleanup.trythis.one (the owner: "Vi lägger den på cleanup.trythis.one"). The DNS record is DNS only (grey cloud), pointing straight at GitHub Pages, so GitHub issues the certificate; the Sweden-only rule on trythis.one does not apply to this page, which the owner accepted (F-011, "Kör A rek").
 - 2026-11-18: Emoji are kept by default (the user: "Tillåt emojis som default"); the Emoji rule becomes off by default with F-009.
 - 2026-11-18: The user asked for settings for double spaces, spaces between the last character and the line break, and spaces before punctuation ("detta är en mening !"). All three are separate rules.
@@ -54,7 +56,7 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 ## One-time actions
 
 - Done 2026-11-18: GitHub Pages turned on (Deploy from a branch, `main`, root).
-- Pending 2026-11-19 (F-011): add the GitHub secret `CLOUDFLARE_API_TOKEN` to this repo. The owner said it already existed, but the first run of the DNS workflow (2026-11-19 19:24 UTC) found it empty here: it is in the other repos, and GitHub keeps secrets per repo. Nothing was changed at Cloudflare.
+- Dropped 2026-11-30 (F-011): a Cloudflare token for this repo. DNS records for trythis.one are created from BadBagel47/trythis-infra; no project repo gets DNS rights (owner's decision).
 - Proposed 2026-11-19, waiting for the user: let agents turn on "Enforce HTTPS" for GitHub Pages in all the user's repos. Agents have no tool for Pages settings, and as far as known the Actions token cannot change them (the API needs the Administration and Pages permissions; GitHub's docs were not reachable from the session to confirm). Proposal: one fine-grained token (all repos, Pages + Administration read/write) stored as a secret in one central repo, and a scheduled workflow there that turns on "Enforce HTTPS" wherever a custom domain has its certificate. Risk: Administration write is a broad permission (repository settings, including deleting a repository). Where the workflow lives is for the user to decide; it concerns all repos, so it belongs with agent-rules rather than in this repo.
 
 ## Environment notes

@@ -88,10 +88,9 @@ const CHEVRON = '<svg width="12" height="8" viewBox="0 0 12 8" aria-hidden="true
 function buildSettings() {
   const host = $('rules');
   host.textContent = '';
-  const openAll = !narrow();
-  GROUPS.forEach((group, gi) => {
+  GROUPS.forEach((group) => {
     const details = el('details', 'group');
-    details.open = openAll || gi === 0;
+    details.open = false; // every group starts folded (F-012)
     const summary = el('summary');
     summary.append(el('span', 'g-name', group.label));
     const count = el('span', 'g-count');

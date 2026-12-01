@@ -12,19 +12,16 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-Prioritised for: the user's latest wish.
-
-- **A** – strong model, medium level – Settings groups folded by default
-  - F-012 – Start with every settings group folded, on all screen sizes, so the settings take little room and the group headings with their on-counts give the overview
-  - Question (F-012): should the page remember which groups the visitor opened? Recommendation: no, always start folded; that is what was asked, and it keeps the page the same on every visit.
+Nothing open.
 
 ## Open
 
-### F-012 – Settings groups folded by default
-Priority: Medium
-The user (2026-12-01): "Gör så att alla inställningsflikar är ihopfällda som standard". Today all groups start open on wide screens and only the first one on phones. Change: all groups start folded on every screen size; the heading of each group still shows how many of its rules are on.
+Nothing open.
 
 ## Done
+
+### F-012 – Settings groups folded by default
+Done 2026-12-01. Approved with the recommendation: always start folded, nothing remembered. The user (2026-12-01): "Gör så att alla inställningsflikar är ihopfällda som standard". Today all groups start open on wide screens and only the first one on phones. Change: all groups start folded on every screen size; the heading of each group still shows how many of its rules are on.
 
 ### F-011 – Publish on cleanup.trythis.one
 Done 2026-12-01. The page is served on https://cleanup.trythis.one/ with a Let's Encrypt certificate and "Enforce HTTPS" on (ticked by the owner); checked in Chromium at desktop and phone size, http and the old github.io address end up on the https page. DNS record made by BadBagel47/trythis-infra (DNS only).

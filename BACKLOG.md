@@ -12,13 +12,16 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-- **A** – strong model, medium level – Check the new address
-  - F-011 – Check https://cleanup.trythis.one/ once GitHub has the certificate and the owner has ticked "Enforce HTTPS"
+Nothing open.
 
 ## Open
 
+Nothing open.
+
+## Done
+
 ### F-011 – Publish on cleanup.trythis.one
-Status 2026-12-01: DNS record confirmed (made by trythis-infra), `CNAME` file added. Waiting for GitHub's certificate and the owner's "Enforce HTTPS" click.
+Done 2026-12-01. The page is served on https://cleanup.trythis.one/ with a Let's Encrypt certificate and "Enforce HTTPS" on (ticked by the owner); checked in Chromium at desktop and phone size, http and the old github.io address end up on the https page. DNS record made by BadBagel47/trythis-infra (DNS only).
 Status: changed 2026-11-30 (from trythis-infra; the owner's decision): this repo does **not** change DNS. The record `cleanup` → `badbagel47.github.io` (DNS only) is created from BadBagel47/trythis-infra (its F-009, file `dns/trythis.one.json`), and no project token gets DNS rights, so this repo needs no `CLOUDFLARE_API_TOKEN`. Left here: add the `CNAME` file first (so the GitHub Pages site claims the name before the DNS record exists), then remove this repo's own DNS workflow (`.github/workflows/dns.yml`, `dns/`, `tools/cloudflare-dns.py`; git history keeps them), and once trythis-infra reports the record live, tick "Enforce HTTPS" and check the page.
 Done here 2026-11-30: this repo's own DNS workflow (`.github/workflows/dns.yml`, `dns/`, `tools/cloudflare-dns.py`) is removed. A last run of it, started by mistake on 2026-11-30 before the change was seen, stopped at the missing token; nothing was changed at Cloudflare. Left: the `CNAME` file (timing question in Proposed runs), then check the page and HTTPS.
 Earlier status (2026-11-19): the secret `CLOUDFLARE_API_TOKEN` was missing; the DNS workflow was in place.
@@ -32,8 +35,6 @@ The user (2026-11-19): "Vi lägger den på cleanup.trythis.one".
 - Order: the moment the `CNAME` file is in, the github.io address redirects to cleanup.trythis.one, so the page is unreachable until the DNS record works. Recommended order: the user adds the DNS record first and says so, then the agent pushes the `CNAME` file right away (the short gap where the record points at GitHub without a site is harmless, and verifying the domain removes even that risk).
 - The agent cannot do the DNS record (outside GitHub) and has no tool for the Pages settings page, so "Enforce HTTPS" may need one click from the user.
 - Checking: the session's network does not reach trythis.one (blocked by the network policy, checked 2026-11-19). The run asks the user to allow cleanup.trythis.one in the environment's network settings, or the user checks the page themselves.
-
-## Done
 
 ### F-009 – Keep emoji by default
 Done 2026-11-18. The user (2026-11-18): "Tillåt emojis som default". The "Emoji" rule becomes off by default; it can still be switched on. Checked on 2026-11-18: with the emoji rule off, every common emoji survives the other default rules (faces, skin tones, families, flags, keycaps, hearts) except four that "Fancy letters" turns into letters: ℹ️ Ⓜ️ 🅰️ 🅿️. Fix: "Fancy letters" leaves a letter alone when it is written as an emoji (followed by the emoji selector). Update the test for the defaults, add tests for emoji surviving a standard wash, record the decision in HANDOFF.md. Also: the space between an emoji and the punctuation after it ("great 👍 !") is removed by "Spaces before punctuation".

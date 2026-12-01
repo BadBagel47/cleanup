@@ -1,6 +1,6 @@
 # Cleanup
 
-A web page that washes messy text into plain text, and shows exactly what it did.
+A web page that washes messy text into plain text, and shows exactly what it did: https://cleanup.trythis.one/
 
 - Paste text, get the cleaned text next to it.
 - A setting for every kind of clean-up (40 rules): spaces, lines, invisible characters, letters, typography, markup, symbols, plus a last group, "Stronger clean-up", with the rules that change real text and are off by default (emoji, accents, non-ASCII, empty lines, line joining).

@@ -20,11 +20,11 @@ A web page that cleans text from messy input into plain text ("tvätta text"). R
 
 ## Next steps
 
-1. F-011: DNS for cleanup.trythis.one comes from BadBagel47/trythis-infra (owner's decision 2026-11-30); this repo changes no DNS and needs no Cloudflare token. Left here: add the `CNAME` file (`cleanup.trythis.one`) to the repo root, at the time the owner chooses (see BACKLOG.md), update the address in this file and README.md, check the page over HTTP and then HTTPS, and the owner ticks "Enforce HTTPS".
+1. F-011: check that https://cleanup.trythis.one/ works once GitHub has issued the certificate, and that the owner has ticked "Enforce HTTPS"; then move F-011 to Done.
 
 ## Publishing
 
-GitHub Pages straight from `main` (root folder), no build step; `.nojekyll` is in place. The repo is public, so Pages is free. Live address: https://badbagel47.github.io/cleanup/ (turned on by the user 2026-11-18). Every push to `main` is published within a minute or two.
+GitHub Pages straight from `main` (root folder), no build step; `.nojekyll` is in place. The repo is public, so Pages is free. Live address: https://cleanup.trythis.one/ (since 2026-12-01; the `CNAME` file in the repo root sets it, the DNS record comes from BadBagel47/trythis-infra and is DNS only). https://badbagel47.github.io/cleanup/ redirects there. Every push to `main` is published within a minute or two.
 
 The agent can push straight to `main` here, so the auto-merge workflow is not needed.
 

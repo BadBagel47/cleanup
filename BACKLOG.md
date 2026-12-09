@@ -39,22 +39,22 @@ Prioritised for: legibility first, then the main flow (paste, clean, copy), then
 ## Open
 
 ### F-013 – Readable text over the blobs, softer blobs
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Blobs fade softly at the edge; a soft veil of the page colour behind the hero and footer; hero intro and footer in full ink. Measured worst case (blob right under the text): hero intro 1.4:1 → 5.2:1 dark, 2.8 → 5.8 light; footer 1.4 → 4.9 dark. Stripes kept, slightly fainter.
 Priority: High
 Review 2026-12-09 (docs/reviews/2026-12-09-design-review.md, item 2). The intro under the headline sits straight on the orange blob: contrast about 2.2:1 in the dark theme (needs 4.5:1); the footer over the teal blob goes down to about 1.7:1. The blobs are nearly hard-edged (blur 2px). Change: keep blobs away from or dimmer under text without a panel, or a soft scrim behind the hero and footer; much softer blobs. Diagonal stripes: question in Proposed runs.
 
 ### F-014 – More opaque glass where text lives
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Panels 72% opaque in both themes, top bar 85%, blur 26px; secondary text a little stronger. Worst cases: group counts 3.5 → 6.2:1, inactive segment and filter chips 3.0 → 4.8:1; text under the top bar no longer shows through.
 Priority: High
 Review item 3. Panels are 52% opaque in the dark theme, so contrast changes as blobs drift: "Combined" 3.3:1, group counts 3.65:1 over the pink blob, filter chips about 3.9:1. Text scrolling under the top bar shows through as smeared text. Change: panels about 70% opaque, top bar and tooltip about 85%, stronger blur.
 
 ### F-015 – Contrast of the orange buttons in the light theme
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Dark ink on orange in the light theme (Copy, active segment, active filter, switches, skip link): 3.0 → 6.1:1.
 Priority: High
 Review item 4, confirmed 2026-12-09: white on the light theme's orange (#e07b00) is 3.0:1. Change: dark text on orange in the light theme too (6.1:1), as in the dark theme.
 
 ### F-016 – Type scale, corner sizes, touch targets
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Type scale 12/13/15/17/20 plus headline (12 only for small uppercase labels and line numbers), radii 6/10/14/20/pill as CSS variables, controls 36px on desktop and 44px on touch screens.
 Priority: Medium
 Review item 12. The stylesheet uses about 20 font sizes and 12 corner radii; most interface text is 12.5–13.5px; buttons are 34–40px high. Change: one scale (12/13/15/17/20 plus the headline), secondary text at least 13px, radii 6/10/14/20/round, 44px controls on touch screens.
 

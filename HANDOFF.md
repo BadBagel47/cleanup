@@ -42,6 +42,8 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## Decisions
 
+- 2026-12-09 (owner, "Kör alla rek" on the design review): soften the colour blobs and keep the diagonal stripes; hide the comparison and the log until there is text; on narrow screens the settings fold into one row that opens in place; a Copy bar at the bottom on phones, only when there is a result and the normal Copy button is out of view.
+
 - 2026-11-18: The page remembers the settings in the visitor's own browser (settings only, never the text), with a button to forget them and a short note on the page. The user approved this after the legal note in F-007.
 - 2026-11-18: Publishing is GitHub Pages straight from `main`.
 - 2026-11-18: Product text in English (the rules' default; the user was told and did not choose Swedish).

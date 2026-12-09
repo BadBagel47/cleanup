@@ -12,11 +12,83 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-Nothing open.
+Prioritised for: legibility first, then the main flow (paste, clean, copy), then phones, then the comparison and the log.
+
+- **A** – strong model, high level – Legibility and a tidier design system
+  - F-013 – Make the text on top of the colour blobs readable (headline, intro, footer) and soften the blobs, so the first thing a visitor reads is not the hardest to read
+  - F-014 – Make the glass panels more opaque where text lives, so legibility no longer depends on which blob drifts behind
+  - F-015 – Dark text on the orange buttons in the light theme, so Copy and the active choices pass contrast
+  - F-016 – One type scale, fewer corner sizes, larger touch targets, so the page feels designed rather than styled
+  - Question (F-013): Soften the blobs and keep the diagonal stripes? Recommendation: yes; the stripes are part of your glass theme and are not what hurts legibility, the hard-edged blobs behind text are.
+- **B** – strong model, high level – The main flow: paste, clean, copy (builds on A)
+  - F-017 – Paste is the highlighted button while the box is empty, Copy takes over once there is a result, and buttons with nothing to act on are switched off
+  - F-018 – A plain result line next to Copy ("31 things cleaned · see what changed", or "already tidy")
+  - F-019 – The Copy button itself turns into "Copied ✓", so the feedback is where the finger is
+  - F-020 – Hide the comparison and the log until there is text, and slim the hint box above the comparison
+  - Question (F-020): Hide the comparison and log until there is text? Recommendation: yes; the empty cards make the first view busy and the sample button shows them in one tap.
+- **C** – strong model, high level – Phones (builds on B)
+  - F-021 – On phones and narrow screens, settings fold into one row ("35 of 40 rules on · Change") so the comparison comes right after the result
+  - F-022 – A Copy bar at the bottom of the screen on phones once there is a result and the Copy button has scrolled away
+  - F-023 – Larger labels on invisible characters and larger tap areas on marks, so tapping a mark works on a phone
+  - Question (F-021): Should the settings row open in place or as a panel sliding up from the bottom? Recommendation: in place; simpler, works the same with keyboard and screen readers.
+  - Question (F-022): Copy bar at the bottom on phones? Recommendation: yes, shown only when there is a result and the normal Copy button is out of view.
+- **D** – strong model, high level – Calmer comparison, clearer log (builds on A)
+  - F-024 – Tint only the line numbers of changed lines and make the removal markers in the After column faint, so the clean side looks clean and the marks stand out
+  - F-025 – Log rows show the character with a little surrounding text and its plain name ("em dash → hyphen"), so the log explains instead of listing positions
 
 ## Open
 
-Nothing open.
+### F-013 – Readable text over the blobs, softer blobs
+Priority: High
+Review 2026-12-09 (docs/reviews/2026-12-09-design-review.md, item 2). The intro under the headline sits straight on the orange blob: contrast about 2.2:1 in the dark theme (needs 4.5:1); the footer over the teal blob goes down to about 1.7:1. The blobs are nearly hard-edged (blur 2px). Change: keep blobs away from or dimmer under text without a panel, or a soft scrim behind the hero and footer; much softer blobs. Diagonal stripes: question in Proposed runs.
+
+### F-014 – More opaque glass where text lives
+Priority: High
+Review item 3. Panels are 52% opaque in the dark theme, so contrast changes as blobs drift: "Combined" 3.3:1, group counts 3.65:1 over the pink blob, filter chips about 3.9:1. Text scrolling under the top bar shows through as smeared text. Change: panels about 70% opaque, top bar and tooltip about 85%, stronger blur.
+
+### F-015 – Contrast of the orange buttons in the light theme
+Priority: High
+Review item 4, confirmed 2026-12-09: white on the light theme's orange (#e07b00) is 3.0:1. Change: dark text on orange in the light theme too (6.1:1), as in the dark theme.
+
+### F-016 – Type scale, corner sizes, touch targets
+Priority: Medium
+Review item 12. The stylesheet uses about 20 font sizes and 12 corner radii; most interface text is 12.5–13.5px; buttons are 34–40px high. Change: one scale (12/13/15/17/20 plus the headline), secondary text at least 13px, radii 6/10/14/20/round, 44px controls on touch screens.
+
+### F-017 – The main action follows the flow
+Priority: High
+Review item 1, confirmed: Copy, Download and Clear are never disabled. Change: while empty, Paste is the accent button and a large "Paste text · or try a sample" sits in the empty box; Copy/Download/Clear are off. With a result, the accent moves to Copy.
+
+### F-018 – Result line next to Copy
+Priority: Medium
+Review item 6. The readable summary ("31 changes on 8 lines") is in the comparison header, off-screen on phones. Change: a line in the clean-text header with a link to the comparison, and an "already tidy" message for zero changes.
+
+### F-019 – Copy feedback on the button
+Priority: Medium
+Review item 7. Copy only shows a toast at the bottom of the screen, which lands on top of text on phones. Change: the button shows "Copied ✓" for a moment; the toast is kept for errors. Same for Copy log.
+
+### F-020 – Calmer first view
+Priority: Medium
+Review item 11. Before any text the page shows an empty comparison with legend, a dashed hint box that looks like a drop zone, and an empty log. Change: hide both until there is text (question in Proposed runs); the hint becomes one line and grows only when there is a selection; on phones the legend folds behind a small "?".
+
+### F-021 – Settings as one row on narrow screens
+Priority: High
+Review item 5. At phone width the settings block is about 1,200px tall between the result and the comparison, which starts 2.5 screens down; the same at laptop widths up to 1180px. Change: one folded row ("35 of 40 rules on · Change") that opens the settings. Open/closed of groups inside stays as F-012.
+
+### F-022 – Copy bar on phones
+Priority: Medium
+Review item 5. Change: once there is a result and the Copy button has scrolled out of view, a bar at the bottom with "Copy clean text" and the number of changes as a link to the comparison. Pause and theme buttons may move out of the top bar on phones.
+
+### F-023 – Marks readable and tappable on phones
+Priority: Medium
+Review item 9. Labels on invisible characters render at about 9px; tap areas are about 32×15px, single characters about 15×15px; unchanged line numbers 3.5–3.9:1 in the light theme. Change: labels at least 10.5–11px, a little more line height on phones, invisible larger tap areas, line numbers in the stronger secondary colour.
+
+### F-024 – Calmer comparison
+Priority: Medium
+Review item 8. The After column carries a red marker at every place something was removed, and whole changed rows are tinted; in a real document nearly every row is changed, so the tint says nothing and lowers the contrast of the marks. Change: tint only the line numbers; removal markers in After faint and neutral, turning red when the matching mark is pointed at or selected.
+
+### F-025 – Log rows with context
+Priority: Medium
+Review item 10. "Was" and "Became" show a lone tiny character (a dash, a quote) that cannot be read without hovering; on wide screens the columns are spread far apart. Change: the character with 6–8 characters of dimmed surrounding text and its plain name ("em dash → hyphen"); a narrower table.
 
 ## Done
 

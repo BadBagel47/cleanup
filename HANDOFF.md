@@ -20,7 +20,7 @@ A web page that cleans text from messy input into plain text ("tvätta text"). R
 
 ## Next steps
 
-Nothing open in the backlog.
+1. Design improvements F-013 to F-025 from the review on 2026-12-09 (docs/reviews/2026-12-09-design-review.md) wait for the owner's go-ahead; run proposal in BACKLOG.md.
 
 ## Publishing
 

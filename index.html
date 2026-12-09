@@ -38,8 +38,8 @@
     <div class="links">
       <a href="#text">Text</a>
       <a href="#settings">Settings</a>
-      <a href="#compare">Before / after</a>
-      <a href="#log">Log</a>
+      <a href="#compare" data-needs-text>Before / after</a>
+      <a href="#log" data-needs-text>Log</a>
     </div>
     <div class="top-actions">
       <button type="button" class="gbtn icon" id="motionBtn" aria-pressed="false" aria-label="Pause background motion" title="Pause background motion">
@@ -71,7 +71,16 @@
             <button type="button" class="gbtn small" id="clearBtn">Clear</button>
           </div>
         </div>
-        <textarea id="input" class="well" aria-labelledby="inputLabel" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste or type your text here"></textarea>
+        <div class="field">
+          <textarea id="input" class="well" aria-labelledby="inputLabel" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Paste or type your text here"></textarea>
+          <div class="start" id="start" hidden>
+            <button type="button" class="gbtn primary big" id="startPaste">
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 4h6v3H9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M15 5.5h2.5A1.5 1.5 0 0 1 19 7v12a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 5 19V7a1.5 1.5 0 0 1 1.5-1.5H9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+              Paste text
+            </button>
+            <p class="start-hint"><span id="startTypeHint">or type in this box, </span>or <button type="button" class="linkbtn" id="startSample">try a sample</button></p>
+          </div>
+        </div>
         <div class="counters" id="inputCount" aria-live="off">0 lines · 0 characters</div>
       </div>
       <div class="glass card box">
@@ -82,6 +91,7 @@
             <button type="button" class="gbtn small" id="downloadBtn">Download</button>
           </div>
         </div>
+        <p class="result" id="result" aria-live="polite" hidden></p>
         <textarea id="output" class="well" aria-labelledby="outputLabel" readonly spellcheck="false" placeholder="The cleaned text shows up here"></textarea>
         <div class="counters" id="outputCount" aria-live="polite">0 lines · 0 characters</div>
       </div>
@@ -102,7 +112,7 @@
       <button type="button" class="gbtn small" id="forgetBtn">Forget my settings</button>
     </aside>
 
-    <section id="compare" class="glass card" aria-labelledby="compareLabel">
+    <section id="compare" class="glass card" data-needs-text aria-labelledby="compareLabel">
       <div class="card-head">
         <h2 id="compareLabel">Before / after</h2>
         <span class="soft" id="summary" aria-live="polite"></span>
@@ -114,19 +124,22 @@
           <label class="check"><input type="checkbox" class="sw" id="onlyChanged"><span>Changed lines only</span></label>
         </div>
       </div>
-      <div class="legend" aria-hidden="true">
-        <span><span class="m del">removed</span> cleaned away from the original</span>
-        <span><span class="m ins">added</span> what it became</span>
-        <span><span class="m del"><span class="chip inv" data-l="ZWSP"></span></span> a character you normally cannot see</span>
-      </div>
+      <details class="legend-wrap" id="legendWrap">
+        <summary>What the colours mean</summary>
+        <div class="legend" aria-hidden="true">
+          <span><span class="m del">removed</span> cleaned away from the original</span>
+          <span><span class="m ins">added</span> what it became</span>
+          <span><span class="m del"><span class="chip inv" data-l="ZWSP"></span></span> a character you normally cannot see</span>
+        </div>
+      </details>
       <div class="inspector" id="inspector">
-        <span id="inspectorText">Select some text in any of the boxes to mark what gets cleaned there. Point at a mark to see what it is.</span>
+        <span id="inspectorText">Select text in any box to see what gets cleaned there. Point at a mark for details.</span>
         <button type="button" class="gbtn small" id="clearFocus" hidden>Clear selection</button>
       </div>
       <div class="diff well" id="diff" tabindex="0" role="region" aria-label="Before and after, line by line"></div>
     </section>
 
-    <section id="log" class="glass card" aria-labelledby="logLabel">
+    <section id="log" class="glass card" data-needs-text aria-labelledby="logLabel">
       <div class="card-head">
         <h2 id="logLabel">Change log</h2>
         <span class="soft" id="logSummary"></span>

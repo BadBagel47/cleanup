@@ -59,22 +59,22 @@ Priority: Medium
 Review item 12. The stylesheet uses about 20 font sizes and 12 corner radii; most interface text is 12.5–13.5px; buttons are 34–40px high. Change: one scale (12/13/15/17/20 plus the headline), secondary text at least 13px, radii 6/10/14/20/round, 44px controls on touch screens.
 
 ### F-017 – The main action follows the flow
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. While the box is empty a large "Paste text" button and "or try a sample" sit in it (taps elsewhere still reach the box, so long-press paste works on phones); Copy, Download and Clear are switched off until there is something to act on, and Copy is the highlighted button once there is a result.
 Priority: High
 Review item 1, confirmed: Copy, Download and Clear are never disabled. Change: while empty, Paste is the accent button and a large "Paste text · or try a sample" sits in the empty box; Copy/Download/Clear are off. With a result, the accent moves to Copy.
 
 ### F-018 – Result line next to Copy
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Under the clean-text heading: "31 things cleaned · see what changed" (link to the comparison) or "Nothing to clean. Your text was already tidy."; the clean box flashes briefly when a sample, a paste or a settings change gives a new result (not while typing).
 Priority: Medium
 Review item 6. The readable summary ("31 changes on 8 lines") is in the comparison header, off-screen on phones. Change: a line in the clean-text header with a link to the comparison, and an "already tidy" message for zero changes.
 
 ### F-019 – Copy feedback on the button
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. Copy and Copy log turn into "✓ Copied" for 1.6 s; the toast is only used for errors.
 Priority: Medium
 Review item 7. Copy only shows a toast at the bottom of the screen, which lands on top of text on phones. Change: the button shows "Copied ✓" for a moment; the toast is kept for errors. Same for Copy log.
 
 ### F-020 – Calmer first view
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-09. The comparison, the log and their menu links are hidden until there is text; the selection hint is one quiet line that becomes a highlighted box only when there is a selection; on phones the colour key is folded behind "What the colours mean".
 Priority: Medium
 Review item 11. Before any text the page shows an empty comparison with legend, a dashed hint box that looks like a drop zone, and an empty log. Change: hide both until there is text (question in Proposed runs); the hint becomes one line and grows only when there is a selection; on phones the legend folds behind a small "?".
 

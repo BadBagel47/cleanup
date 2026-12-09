@@ -152,7 +152,7 @@ function syncSettings() {
 function settingsChanged() {
   syncSettings();
   save();
-  process();
+  process(true);
 }
 
 $('rules').addEventListener('change', (e) => {
@@ -181,13 +181,17 @@ function schedule() {
   timer = setTimeout(process, input.value.length > 200000 ? 400 : 90);
 }
 
-function process() {
+/** `announce`: the result changed by a click (sample, paste, settings), not by typing. */
+function process(announce = false) {
   clearTimeout(timer);
   const keepFocus = focus && result.input === input.value;
   result = clean(input.value, settings);
-  if (output.value !== result.output) output.value = result.output;
+  const changed = output.value !== result.output;
+  if (changed) output.value = result.output;
   if (!keepFocus) focus = null;
   updateCounters();
+  updateFlow();
+  if (announce && changed && result.input) flash(output);
   renderDiff();
   renderLog();
   applyFocus(false);
@@ -222,6 +226,42 @@ function setCounter(node, lines, chars, dLines, dChars) {
   part(lines, 'line', dLines);
   node.append(' \u00B7 ');
   part(chars, 'character', dChars);
+}
+
+// --------------------------------------------- the main flow (F-017 to F-020)
+
+/** Highlights the next step, switches off buttons with nothing to act on,
+ *  and shows the comparison and the log only once there is text. */
+function updateFlow() {
+  const hasText = result.input.length > 0;
+  const hasOutput = result.output.length > 0;
+  $('start').hidden = hasText;
+  input.placeholder = hasText ? '' : ' ';
+  $('copyBtn').disabled = $('downloadBtn').disabled = !hasOutput;
+  $('copyBtn').classList.toggle('primary', hasOutput);
+  $('clearBtn').disabled = !hasText;
+  for (const node of document.querySelectorAll('[data-needs-text]')) node.hidden = !hasText;
+
+  const line = $('result');
+  line.hidden = !hasText;
+  line.textContent = '';
+  if (!hasText) return;
+  const n = result.changes.length;
+  if (!n) {
+    line.append(el('span', 'result-ok', 'Nothing to clean. Your text was already tidy.'));
+    return;
+  }
+  line.append(el('b', null, `${plural(n, 'thing')} cleaned`));
+  line.append(' \u00B7 ');
+  const link = el('a', null, 'see what changed');
+  link.href = '#compare';
+  line.append(link);
+}
+
+function flash(node) {
+  node.classList.remove('flash-in');
+  void node.offsetWidth;
+  node.classList.add('flash-in');
 }
 
 // ------------------------------------------------ making text visible
@@ -855,10 +895,28 @@ function toast(message) {
   toastTimer = setTimeout(() => { node.hidden = true; }, 2200);
 }
 
-async function copyText(text, done) {
+const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+/** The button itself confirms: "Copied" with a tick for a moment. */
+function confirmOn(button, label) {
+  if (!button) return;
+  clearTimeout(button._doneTimer);
+  if (!button.dataset.label) button.dataset.label = button.textContent.trim();
+  button.innerHTML = CHECK;
+  button.append(' ' + label);
+  button.classList.add('done');
+  button._doneTimer = setTimeout(() => {
+    button.textContent = button.dataset.label;
+    button.classList.remove('done');
+  }, 1600);
+}
+
+/** Copies text; `button` shows the confirmation, the toast is only for errors. */
+async function copyText(text, done, button) {
+  const ok = () => (button ? confirmOn(button, 'Copied') : toast(done));
   try {
     await navigator.clipboard.writeText(text);
-    toast(done);
+    ok();
   } catch {
     // Older browsers and pages without clipboard permission.
     const area = el('textarea');
@@ -866,10 +924,10 @@ async function copyText(text, done) {
     area.style.cssText = 'position:fixed;opacity:0;top:0;left:0';
     document.body.append(area);
     area.select();
-    let ok = false;
-    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    let copied = false;
+    try { copied = document.execCommand('copy'); } catch { copied = false; }
     area.remove();
-    toast(ok ? done : 'Could not copy. Select the text and copy it yourself.');
+    if (copied) ok(); else toast('Could not copy. Select the text and copy it yourself.');
   }
 }
 
@@ -887,7 +945,7 @@ function download(name, text) {
 function setInput(text) {
   input.value = text;
   input.scrollTop = 0;
-  process();
+  process(true);
 }
 
 const tagged = (word) => Array.from(word, (c) => String.fromCodePoint(0xe0000 + c.charCodeAt(0))).join('');
@@ -907,17 +965,31 @@ const SAMPLE = [
 ].join('\n');
 
 $('sampleBtn').addEventListener('click', () => setInput(SAMPLE));
+$('startSample').addEventListener('click', () => setInput(SAMPLE));
 $('clearBtn').addEventListener('click', () => { setInput(''); input.focus(); });
+async function pasteFromClipboard() {
+  try {
+    const text = await navigator.clipboard.readText();
+    if (!text) { toast('The clipboard is empty.'); return; }
+    setInput(text);
+  } catch {
+    toast('The browser did not allow pasting. Paste into the box instead.');
+    input.focus();
+  }
+}
 if (navigator.clipboard?.readText) {
-  $('pasteBtn').addEventListener('click', async () => {
-    try { setInput(await navigator.clipboard.readText()); } catch { toast('The browser did not allow pasting. Paste into the box instead.'); }
-  });
+  $('pasteBtn').addEventListener('click', pasteFromClipboard);
+  $('startPaste').addEventListener('click', pasteFromClipboard);
 } else {
   $('pasteBtn').hidden = true;
+  $('startPaste').hidden = true;
+  $('startTypeHint').textContent = 'Paste or type in this box, ';
 }
-$('copyBtn').addEventListener('click', () => copyText(result.output, 'Clean text copied'));
+// Tapping the empty box outside the buttons puts the cursor in it.
+$('start').addEventListener('click', (e) => { if (e.target === e.currentTarget) input.focus(); });
+$('copyBtn').addEventListener('click', (e) => copyText(result.output, 'Clean text copied', e.currentTarget));
 $('downloadBtn').addEventListener('click', () => download('clean-text.txt', result.output));
-$('copyLogBtn').addEventListener('click', () => copyText(logAsText(), 'Log copied'));
+$('copyLogBtn').addEventListener('click', (e) => copyText(logAsText(), 'Log copied', e.currentTarget));
 $('downloadLogBtn').addEventListener('click', () => download('cleanup-log.txt', logAsText()));
 
 input.addEventListener('input', schedule);
@@ -944,6 +1016,7 @@ $('motionBtn').addEventListener('click', () => {
 // ---------------------------------------------------------------- start
 
 buildSettings();
+$('legendWrap').open = !narrow();
 $('onlyChanged').checked = !!ui.onlyChanged;
 $('viewSide').setAttribute('aria-pressed', String(ui.view === 'side'));
 $('viewUnified').setAttribute('aria-pressed', String(ui.view === 'unified'));

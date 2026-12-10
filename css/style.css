@@ -61,7 +61,7 @@
   /* Glass: how opaque a panel is. Panels hold text, so they stay around .7;
      the sticky top bar has text scrolling under it, so it is denser. */
   --alpha: .72;
-  --alpha-bar: .85;
+  --alpha-bar: .93;
   --edge: rgba(255, 255, 255, .2);
   --shine: rgba(255, 255, 255, .16);
   --shadow: rgba(0, 0, 0, .28);
@@ -117,7 +117,7 @@ html.light {
   --ink-faint: rgba(29, 36, 51, .6);
   --tint: 255, 255, 255;
   --alpha: .72;
-  --alpha-bar: .85;
+  --alpha-bar: .93;
   --edge: rgba(255, 255, 255, .8);
   --shine: rgba(255, 255, 255, .7);
   --shadow: rgba(80, 50, 10, .16);
@@ -390,7 +390,7 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
 .row.head { position: sticky; top: 0; z-index: 3; font-family: var(--sans); font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); background: rgba(var(--tint), .92); border-bottom: 1px solid var(--well-edge); }
 .row.head > div { padding: 6px 10px; }
 .row.head, .legend { user-select: none; -webkit-user-select: none; }
-.num { text-align: right; padding: 0 8px 0 4px; color: var(--ink-faint); font-size: var(--fs-xs); line-height: var(--line); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; border-right: 1px solid var(--well-edge); }
+.num { text-align: right; padding: 0 8px 0 4px; color: var(--ink-soft); font-size: var(--fs-xs); line-height: var(--line); user-select: none; -webkit-user-select: none; font-variant-numeric: tabular-nums; border-right: 1px solid var(--well-edge); }
 .row.head .num { line-height: inherit; }
 .num.a { border-left: 1px solid var(--well-edge); }
 .num.b.chg { color: var(--ink); background: rgba(var(--del), .26); }
@@ -413,10 +413,16 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
 .m.gap.added { border-left-color: rgba(var(--ins), .95); }
 .m.gap::after { content: ''; position: absolute; inset: -3px -6px; }
 .m:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+/* Larger invisible tap areas on touch screens (F-023). */
+@media (pointer: coarse) {
+  .m:not(.gap) { position: relative; }
+  .m:not(.gap)::after { content: ''; position: absolute; inset: -7px -4px; }
+  .m.gap::after { inset: -8px -9px; }
+}
 
 /* Stand-ins for characters that cannot be seen. The label comes from CSS so
    the real character stays in the page text. */
-.chip { display: inline-block; font-size: .74em; line-height: 1.4; font-weight: 600; letter-spacing: .02em; padding: 0 .38em; margin: 0 1px; border: 1px solid rgba(var(--del), .95); border-radius: var(--r-xs); vertical-align: .09em; white-space: nowrap; text-decoration: none; }
+.chip { display: inline-block; font-size: max(.74em, 10.5px); line-height: 1.4; font-weight: 600; letter-spacing: .02em; padding: 0 .38em; margin: 0 1px; border: 1px solid rgba(var(--del), .95); border-radius: var(--r-xs); vertical-align: .09em; white-space: nowrap; text-decoration: none; }
 .chip::before { content: attr(data-l); }
 .chip .raw { font-size: 0; }
 .chip.ws { border-color: transparent; padding: 0 .1em; margin: 0; font-size: .9em; vertical-align: baseline; opacity: .9; }
@@ -476,8 +482,21 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
 .toast[hidden] { display: none; }
 
 /* ---------- Narrower screens ---------- */
+/* Settings toggle and copy bar exist only on narrow screens. */
+.settings-toggle { display: none; }
+.copybar { position: fixed; z-index: 65; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 18px; border-radius: var(--r-pill); --alpha: var(--alpha-bar); }
+.copybar[hidden] { display: none; }
+.copybar-info { flex: 1; min-width: 0; font-size: var(--fs-md); font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: var(--ctl); }
+.copybar .gbtn { border-radius: var(--r-pill); }
+body.has-copybar .wrap { padding-bottom: 96px; }
+body.has-copybar .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
+
 @media (max-width: 1180px) {
   .layout { grid-template-columns: minmax(0, 1fr); grid-template-areas: "text" "settings" "compare" "log"; }
+  .settings-toggle { display: inline-flex; align-items: center; margin-left: auto; }
+  .settings > .card-head { margin-bottom: 0; }
+  .settings.open > .card-head { margin-bottom: 12px; }
+  .settings:not(.open) .settings-body { display: none; }
   .settings { position: static; max-height: none; overflow: visible; }
   #rules { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 22px; align-items: start; }
 }
@@ -502,6 +521,8 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
   .filters button { flex: none; }
   .seg button { padding: 4px 14px; }
   .cell { padding: 0 7px; }
+  .diff { --line: calc(var(--fs-sm) * 2.05); }
+  .chip { font-size: max(.74em, 11px); }
   .log-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3px 10px; }
   .log-row.head { display: none; }
   .log-pos, .log-rule { grid-column: 1 / -1; }

@@ -79,17 +79,17 @@ Priority: Medium
 Review item 11. Before any text the page shows an empty comparison with legend, a dashed hint box that looks like a drop zone, and an empty log. Change: hide both until there is text (question in Proposed runs); the hint becomes one line and grows only when there is a selection; on phones the legend folds behind a small "?".
 
 ### F-021 – Settings as one row on narrow screens
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-10. Up to 1180px wide the settings are one row ("Settings · 35 of 40 rules on · Change") that opens in place; the menu link "Settings" opens it too. On a phone the comparison now starts about 90px after the settings row instead of about 1,200px; the phone page went from about 3,800px to about 2,600px with the sample.
 Priority: High
 Review item 5. At phone width the settings block is about 1,200px tall between the result and the comparison, which starts 2.5 screens down; the same at laptop widths up to 1180px. Change: one folded row ("35 of 40 rules on · Change") that opens the settings. Open/closed of groups inside stays as F-012.
 
 ### F-022 – Copy bar on phones
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-10. On phones a bar at the bottom ("31 changes" linking to the comparison, and "Copy clean text") appears once there is a result and the normal Copy button is out of view; hidden while typing in the messy-text box.
 Priority: Medium
 Review item 5. Change: once there is a result and the Copy button has scrolled out of view, a bar at the bottom with "Copy clean text" and the number of changes as a link to the comparison. Pause and theme buttons may move out of the top bar on phones.
 
 ### F-023 – Marks readable and tappable on phones
-Status: Pågår (2026-12-09, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-10. Labels on invisible characters at least 10.5px (11px on phones), more line height in the comparison on phones, invisible tap areas around marks on touch screens (a tap a few pixels outside a mark opens it), line numbers in the stronger secondary colour. Also: the top bar is now 93% opaque, since text under it still showed through at 85%.
 Priority: Medium
 Review item 9. Labels on invisible characters render at about 9px; tap areas are about 32×15px, single characters about 15×15px; unchanged line numbers 3.5–3.9:1 in the light theme. Change: labels at least 10.5–11px, a little more line height on phones, invisible larger tap areas, line numbers in the stronger secondary colour.
 

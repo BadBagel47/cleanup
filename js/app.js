@@ -146,7 +146,7 @@ function syncSettings() {
     on += n;
     document.querySelector(`[data-group="${group.id}"]`).textContent = `${n}/${group.rules.length}`;
   }
-  $('rulesOn').textContent = `${on} of ${RULES.length} on`;
+  $('rulesOn').textContent = `${on} of ${RULES.length} rules on`;
 }
 
 function settingsChanged() {
@@ -241,6 +241,7 @@ function updateFlow() {
   $('copyBtn').classList.toggle('primary', hasOutput);
   $('clearBtn').disabled = !hasText;
   for (const node of document.querySelectorAll('[data-needs-text]')) node.hidden = !hasText;
+  updateCopyBar();
 
   const line = $('result');
   line.hidden = !hasText;
@@ -257,6 +258,46 @@ function updateFlow() {
   link.href = '#compare';
   line.append(link);
 }
+
+// ------------------------------------------------- narrow screens (F-021, F-022)
+
+const NARROW_LAYOUT = matchMedia('(max-width: 1180px)');
+const PHONE = matchMedia('(max-width: 760px)');
+
+/** On narrow screens the settings fold into one row that opens in place. */
+function setSettingsOpen(open) {
+  $('settings').classList.toggle('open', open);
+  $('settingsToggle').setAttribute('aria-expanded', String(open));
+  $('settingsToggle').textContent = open ? 'Done' : 'Change';
+}
+$('settingsToggle').addEventListener('click', () => {
+  const open = !$('settings').classList.contains('open');
+  setSettingsOpen(open);
+  if (!open) $('settings').scrollIntoView({ block: 'nearest' });
+});
+for (const link of document.querySelectorAll('a[href="#settings"]')) {
+  link.addEventListener('click', () => { if (NARROW_LAYOUT.matches) setSettingsOpen(true); });
+}
+
+/** Copy bar at the bottom on phones, while the normal Copy button is out of view. */
+let copyInView = true;
+function updateCopyBar() {
+  const show = PHONE.matches && result.output.length > 0 && !copyInView && document.activeElement !== input;
+  $('copybar').hidden = !show;
+  document.body.classList.toggle('has-copybar', show);
+  const n = result.changes.length;
+  $('copybarInfo').textContent = n ? `${plural(n, 'change')}` : 'Nothing cleaned';
+}
+if ('IntersectionObserver' in window) {
+  new IntersectionObserver((entries) => {
+    copyInView = entries[entries.length - 1].isIntersecting;
+    updateCopyBar();
+  }).observe($('copyBtn'));
+}
+PHONE.addEventListener?.('change', updateCopyBar);
+input.addEventListener('focus', updateCopyBar);
+input.addEventListener('blur', updateCopyBar);
+$('copybarBtn').addEventListener('click', (e) => copyText(result.output, 'Clean text copied', e.currentTarget));
 
 function flash(node) {
   node.classList.remove('flash-in');
@@ -652,7 +693,7 @@ function applyFocus(scroll) {
   box.classList.toggle('on', !!focus);
   $('clearFocus').hidden = !focus;
   if (!focus) {
-    text.textContent = 'Select some text in any of the boxes to mark what gets cleaned there. Point at a mark to see what it is.';
+    text.textContent = 'Select text in any box to see what gets cleaned there. Point at a mark for details.';
     return;
   }
   const hits = focusHits();

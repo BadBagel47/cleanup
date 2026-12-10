@@ -101,7 +101,9 @@
       <div class="card-head">
         <h2 id="settingsLabel">Settings</h2>
         <span class="soft" id="rulesOn"></span>
+        <button type="button" class="gbtn small settings-toggle" id="settingsToggle" aria-expanded="false" aria-controls="settingsBody">Change</button>
       </div>
+      <div class="settings-body" id="settingsBody">
       <div class="presets" role="group" aria-label="Quick choices">
         <button type="button" class="gbtn small" id="presetDefault">Standard</button>
         <button type="button" class="gbtn small" id="presetAll">All on</button>
@@ -110,6 +112,7 @@
       <div id="rules"></div>
       <p class="note">Your choices are remembered in this browser only. Your text is never saved or sent anywhere.</p>
       <button type="button" class="gbtn small" id="forgetBtn">Forget my settings</button>
+      </div>
     </aside>
 
     <section id="compare" class="glass card" data-needs-text aria-labelledby="compareLabel">
@@ -160,6 +163,10 @@
 </div>
 
 <div class="glass tip" id="tip" role="tooltip" hidden></div>
+<div class="glass copybar" id="copybar" hidden>
+  <a href="#compare" class="copybar-info" id="copybarInfo"></a>
+  <button type="button" class="gbtn primary" id="copybarBtn">Copy clean text</button>
+</div>
 <div class="glass toast" id="toast" role="status" aria-live="polite" hidden></div>
 </body>
 </html>

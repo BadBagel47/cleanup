@@ -665,8 +665,15 @@ diff.addEventListener('keydown', (e) => {
   const next = e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : all[at + step];
   if (next) { hideTip(true); next.focus(); }
 });
-diff.addEventListener('scroll', () => hideTip(true), { passive: true });
-addEventListener('scroll', () => hideTip(true), { passive: true });
+// Scrolling closes the tooltip, except for the scrolling the page does itself
+// when jumping to a change from the log: then the tooltip follows its mark.
+let jumpUntil = 0;
+function onScroll() {
+  if (pinned && performance.now() < jumpUntil) { showTip(pinned); return; }
+  hideTip(true);
+}
+diff.addEventListener('scroll', onScroll, { passive: true });
+addEventListener('scroll', onScroll, { passive: true });
 addEventListener('resize', () => hideTip(true));
 document.addEventListener('pointerdown', (e) => {
   if (pinned && !diff.contains(e.target) && !$('logList').contains(e.target)) hideTip(true);
@@ -970,8 +977,10 @@ function goToChange(ci) {
   mark.classList.remove('flash');
   void mark.offsetWidth;
   mark.classList.add('flash');
-  // Wait for the scrolling to settle; it closes any open tooltip.
-  setTimeout(() => { showTip(mark); pinned = mark; }, 80);
+  hideTip(true);
+  showTip(mark);
+  pinned = mark;
+  jumpUntil = performance.now() + 700;
 }
 
 function logAsText() {

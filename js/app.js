@@ -4,6 +4,7 @@
 import { RULES, GROUPS, ruleById, defaultSettings, clean, outputRangeToOriginal, countLines } from './engine.js';
 import { buildModel, collapseUnchanged } from './diffmodel.js';
 import { visualize, visualizeText, tally, typeOf, nameOf, hex, loadNames, namesReady } from './chars.js';
+import { describeChange, contextOf } from './logtext.js';
 
 const $ = (id) => document.getElementById(id);
 function el(tag, cls, text) {
@@ -78,6 +79,7 @@ let logFilter = null;
 let logShown = 0;
 let pinned = null;            // mark whose tooltip stays open
 let tipFor = null;
+let lit = null;               // marks lit up together with the one that is pointed at
 const ROW_CHUNK = 600;
 const LOG_CHUNK = 300;
 
@@ -578,6 +580,7 @@ function showTip(mark, point) {
   if (!change) return;
   if (!namesReady()) loadNames().then(() => { if (tipFor === mark && !tip.hidden) showTip(mark, point); });
   tipFor = mark;
+  lightUp(markEls.get(Number(mark.dataset.c)) || null);
   tip.textContent = '';
   tip.append(tipContent(change));
   tip.hidden = false;
@@ -605,6 +608,18 @@ function hideTip(force) {
   if (tipFor) tipFor.removeAttribute('aria-describedby');
   tipFor = null;
   tip.hidden = true;
+  lightUp(null);
+}
+
+/**
+ * Lights up every mark of one change, on both sides: the faint tick in the
+ * After column turns red while its removed text in Before is pointed at.
+ */
+function lightUp(marks) {
+  if (marks === lit) return;
+  if (lit) for (const node of lit) node.classList.remove('lit');
+  lit = marks;
+  if (lit) for (const node of lit) node.classList.add('lit');
 }
 
 const markAt = (target) => (target instanceof Element ? target.closest('.m') : null);
@@ -831,9 +846,55 @@ for (const area of [input, output]) {
 
 // ----------------------------------------------------------------- log
 
-function logText(parent, text) {
-  if (!text) { parent.append(el('em', null, 'removed')); return; }
-  appendVisual(parent, clip(text, 70));
+const LOG_CLIP = 48;
+
+/** Dimmed original text around a change. Unusual characters keep their stand-ins. */
+function logContext(text, lead, trail) {
+  const span = el('span', 'log-ctx', lead);
+  for (const part of visualize(text)) {
+    if (typeof part === 'string') span.append(part);
+    else if (part.raw === ' ') span.append(' ');
+    else { const chip = el('span', 'chip ' + part.kind); chip.dataset.l = part.label; span.append(chip); }
+  }
+  span.append(trail);
+  return span;
+}
+
+/** The change as it sits in the text: a little context, what was there, what came instead. */
+function logSnippet(c) {
+  const what = el('span', 'log-what');
+  const ctx = contextOf(result.input, c.os, c.oe);
+  if (ctx.pre || ctx.cutPre) what.append(logContext(ctx.pre, ctx.cutPre ? '\u2026' : '', ''));
+  if (c.before) { const m = el('span', 'm del'); appendVisual(m, clip(c.before, LOG_CLIP)); what.append(m); }
+  if (c.after) { const m = el('span', 'm ins'); appendVisual(m, clip(c.after, LOG_CLIP)); what.append(m); }
+  if (ctx.post || ctx.cutPost) what.append(logContext(ctx.post, '', ctx.cutPost ? '\u2026' : ''));
+  return what;
+}
+
+// The plain names use the Unicode name table, which is fetched when the log
+// comes into view. Until then the rows say what kind of character it is.
+function fetchLogNames() {
+  if (namesReady()) return;
+  loadNames().then((ok) => {
+    if (!ok) return;
+    for (const row of $('logList').querySelectorAll('.log-row[data-c]')) {
+      const name = row.querySelector('.log-name');
+      const change = result.changes[Number(row.dataset.c)];
+      if (!name || !change) continue;
+      const text = describeChange(change);
+      if (name.textContent !== text) name.textContent = text;
+    }
+  });
+}
+if (typeof IntersectionObserver === 'function') {
+  const watcher = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    watcher.disconnect();
+    fetchLogNames();
+  }, { rootMargin: '300px' });
+  watcher.observe($('log'));
+} else {
+  fetchLogNames();
 }
 
 function renderLog() {
@@ -862,7 +923,7 @@ function renderLog() {
   for (const group of GROUPS) for (const id of group.rules) if (result.counts[id]) chip(id, ruleLabel(id), result.counts[id]);
 
   const head = el('div', 'log-row head');
-  head.append(el('span', null, 'Line:col'), el('span', null, 'Was'), el('span', null, 'Became'), el('span', null, 'Rule'));
+  head.append(el('span', null, 'Line:col'), el('span', null, 'In the text'), el('span', null, 'Change'), el('span', null, 'Rule'));
   list.append(head);
   renderMoreLog();
 }
@@ -880,11 +941,7 @@ function renderMoreLog() {
     const row = el('button', 'log-row');
     row.type = 'button';
     row.dataset.c = c.ci;
-    const was = el('span', 'log-what');
-    const became = el('span', 'log-to');
-    if (c.before) { const m = el('span', 'm del'); logText(m, c.before); was.append(m); } else was.append(el('em', null, 'nothing'));
-    if (c.after) { const m = el('span', 'm ins'); logText(m, c.after); became.append(m); } else logText(became, '');
-    row.append(el('span', 'log-pos', `${fmt(c.line)}:${fmt(c.col)}`), was, became, el('span', 'log-rule', c.rules.map(ruleLabel).join(', then ')));
+    row.append(el('span', 'log-pos', `${fmt(c.line)}:${fmt(c.col)}`), logSnippet(c), el('span', 'log-name', describeChange(c)), el('span', 'log-rule', c.rules.map(ruleLabel).join(', then ')));
     frag.append(row);
   }
   list.append(frag);
@@ -918,9 +975,9 @@ function goToChange(ci) {
 }
 
 function logAsText() {
-  const lines = ['Line\tColumn\tWas\tBecame\tRule'];
+  const lines = ['Line\tColumn\tWas\tBecame\tRule\tChange'];
   for (const c of result.changes) {
-    lines.push([c.line, c.col, c.before ? visualizeText(c.before) : '(nothing)', c.after ? visualizeText(c.after) : '(removed)', c.rules.map(ruleLabel).join(', then ')].join('\t'));
+    lines.push([c.line, c.col, c.before ? visualizeText(c.before) : '(nothing)', c.after ? visualizeText(c.after) : '(removed)', c.rules.map(ruleLabel).join(', then '), describeChange(c)].join('\t'));
   }
   return lines.join('\n') + '\n';
 }

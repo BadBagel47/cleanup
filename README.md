@@ -35,6 +35,7 @@ Needs only Node (20 or later), no packages. The tests cover the cleaning rules, 
 | `js/engine.js` | The rules and the engine that applies them and tracks every change. No DOM, runs in Node too |
 | `js/diffmodel.js` | Turns a result into lines for the side-by-side and combined views |
 | `js/chars.js` | Describes characters: stand-in labels, type, Unicode name |
+| `js/logtext.js` | Plain-language names and context snippets for the change log. No DOM |
 | `js/app.js` | Everything on the page: settings, views, tooltips, selection marks, log |
 | `js/charnames.js`, `js/entities.js` | Generated data, see below |
 | `tools/gen-data.py` | Regenerates the two data files from Python's Unicode database |

@@ -42,9 +42,7 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## Pending adaptation
 
-Rules v1.15–v1.17 (read 2026-12-15). Approved by the owner 2026-12-15, in progress (branch claude/wizardly-euler-xwoz5h):
-- 1.1 Web basics added in WEB.md points 4–6 and 8 that this page lacks: symbols in interface text (→, ·) centred or replaced by SVG, with text alternatives; equal-width digits in counters and hyphenation of long words; hover effects only for mice, `theme-color` per theme, 16px text in all text fields (desktop boxes are 15px), no text selection on long press of buttons; quality-bar check (body text 16px on phones).
-- 1.2 WEB.md point 3: the glass theme here is a one-time copy made 2026-11-18 from the owner's artifact "Glaseffekt – exempel" (see Design reference). Ask the trythis-design session whether the shared glass theme exists; if it does, plan the switch as a backlog item.
+- 1.2 (approved 2026-12-15): asked the trythis-design session on 2026-12-15 whether the shared glass theme exists (WEB.md point 3). Waiting for its answer; a switch becomes its own backlog item. The glass theme here is a one-time copy from the owner's artifact "Glaseffekt – exempel" made 2026-11-18 (see Design reference).
 
 ## Decisions
 

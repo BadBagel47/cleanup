@@ -186,7 +186,7 @@ html.light .bg { background: linear-gradient(160deg, #fdf0d5 0%, #f6e3c5 60%, #e
 html.paused .blob { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
   .blob { animation: none; }
-  * { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
 }
 
 /* ---------- The glass recipe ---------- */
@@ -225,7 +225,7 @@ html.paused .blob { animation-play-state: paused; }
 .logo svg { color: var(--accent); }
 .links { display: flex; gap: 4px; margin-left: auto; font-size: var(--fs-md); }
 .links a { display: inline-flex; align-items: center; min-height: var(--ctl); text-decoration: none; padding: 0 12px; border-radius: var(--r-pill); color: var(--ink-soft); transition: background .2s, color .2s; }
-.links a:hover { background: var(--btn); color: var(--ink); }
+@media (hover: hover) { .links a:hover { background: var(--btn); color: var(--ink); } }
 .links a:active { background: var(--btn-press); }
 .top-actions { display: flex; gap: 6px; }
 
@@ -260,20 +260,20 @@ h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .14em; 
   transition: transform .15s, background .2s;
   touch-action: manipulation;
 }
-.gbtn:hover { transform: translateY(-2px); background: var(--btn-hover); }
+@media (hover: hover) { .gbtn:hover { transform: translateY(-2px); background: var(--btn-hover); } }
 .gbtn:active { transform: translateY(0) scale(.96); background: var(--btn-press); }
 .gbtn.small { padding: 6px 13px; font-size: var(--fs-sm); border-radius: var(--r-sm); }
 .gbtn.icon { width: var(--ctl-icon); height: var(--ctl-icon); min-height: 0; padding: 0; border-radius: 50%; display: inline-grid; place-items: center; }
 .gbtn.primary { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
-.gbtn.primary:hover { background: var(--accent); filter: brightness(1.1); }
+@media (hover: hover) { .gbtn.primary:hover { background: var(--accent); filter: brightness(1.1); } }
 .gbtn.primary:active { filter: brightness(.92); }
 .gbtn:disabled { opacity: .42; cursor: not-allowed; transform: none; filter: none; }
-.gbtn:disabled:hover { background: var(--btn); transform: none; }
-.gbtn.primary:disabled:hover { background: var(--accent); }
+@media (hover: hover) { .gbtn:disabled:hover { background: var(--btn); transform: none; } }
+@media (hover: hover) { .gbtn.primary:disabled:hover { background: var(--accent); } }
 .gbtn svg { vertical-align: -3px; }
 .gbtn.big { min-height: 52px; padding: 0 26px; font-size: var(--fs-lg); border-radius: var(--r-md); display: inline-flex; align-items: center; gap: 10px; box-shadow: 0 10px 30px rgba(0, 0, 0, .22); }
 .linkbtn { border: 0; background: none; padding: 0 2px; font: inherit; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; border-radius: var(--r-xs); }
-.linkbtn:hover { color: var(--accent); }
+@media (hover: hover) { .linkbtn:hover { color: var(--accent); } }
 .linkbtn:active { opacity: .7; }
 
 /* Empty-state start panel inside the input box (F-017). */
@@ -290,7 +290,7 @@ h2 { font-size: var(--fs-sm); text-transform: uppercase; letter-spacing: .14em; 
 .result[hidden] { display: none; }
 .result b { color: var(--ink); font-weight: 600; }
 .result a { color: var(--ink); font-weight: 600; text-underline-offset: 3px; }
-.result a:hover { color: var(--accent); }
+@media (hover: hover) { .result a:hover { color: var(--accent); } }
 .result-ok { color: var(--ink); }
 .flash-in { animation: flash-in .9s ease-out; }
 @keyframes flash-in { 0% { box-shadow: 0 0 0 3px rgba(var(--ins), .85); } 100% { box-shadow: 0 0 0 3px rgba(var(--ins), 0); } }
@@ -307,7 +307,7 @@ html.light #themeBtn .i-moon { display: block; }
 .seg button { position: relative; cursor: pointer; border: 0; background: none; padding: 4px 12px; border-radius: var(--r-xs); font-size: var(--fs-sm); font-weight: 600; color: var(--ink-soft); min-height: calc(var(--ctl) - 8px); transition: background .2s, color .2s, transform .15s; touch-action: manipulation; }
 /* The tap area reaches the full height of the control, frame included. */
 .seg button::after { content: ''; position: absolute; inset: -4px 0; }
-.seg button:hover { color: var(--ink); }
+@media (hover: hover) { .seg button:hover { color: var(--ink); } }
 .seg button:active { transform: scale(.95); }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 
@@ -352,7 +352,7 @@ textarea.well:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .counters b { color: var(--ink); font-weight: 600; }
 
 /* ---------- Settings ---------- */
-.settings { position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.settings { position: sticky; top: 84px; max-height: calc(100vh - 100px); max-height: calc(100dvh - 100px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
 .presets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin-bottom: 12px; }
 .preset-pick { display: inline-flex; align-items: center; gap: 8px; font-size: var(--fs-sm); color: var(--ink-soft); }
 .preset-pick select { color: var(--ink); font-weight: 600; max-width: 15em; }
@@ -383,8 +383,8 @@ textarea.well:focus-visible { outline: 2px solid var(--accent); outline-offset: 
 .group-body { padding: 0 0 8px; }
 .group-note { font-size: var(--fs-sm); color: var(--ink-soft); margin: -2px 4px 8px; }
 .rule { padding: 7px 4px; border-radius: var(--r-sm); }
-.rule:hover { background: rgba(var(--tint), .22); }
-html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
+@media (hover: hover) { .rule:hover { background: rgba(var(--tint), .22); } }
+@media (hover: hover) { html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); } }
 .rule-main { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 2px 11px; align-items: start; cursor: pointer; }
 .rule-main .sw { margin-top: 1px; }
 .rule-name { display: block; font-weight: 600; font-size: var(--fs-md); line-height: 1.35; }
@@ -434,7 +434,8 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
 /* After column: "something was removed here" is a faint neutral tick, and
    turns red while its mark in Before is pointed at, pinned or selected (F-024). */
 .cell.a .m.gap { margin: 0 1.75px; border-left-width: 1.5px; border-left-color: var(--ink-faint); transition: border-color .15s, opacity .2s; }
-.cell.a .m.gap:hover, .cell.a .m.gap:focus-visible, .cell.a .m.gap.lit, .cell.a .m.gap.hit { margin: 0 1.25px; border-left-width: 2.5px; border-left-color: rgba(var(--del), .95); }
+.cell.a .m.gap:focus-visible, .cell.a .m.gap.lit, .cell.a .m.gap.hit { margin: 0 1.25px; border-left-width: 2.5px; border-left-color: rgba(var(--del), .95); }
+@media (hover: hover) { .cell.a .m.gap:hover { margin: 0 1.25px; border-left-width: 2.5px; border-left-color: rgba(var(--del), .95); } }
 .m.gap::after { content: ''; position: absolute; inset: -3px -6px; }
 .m:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 /* Larger invisible tap areas on touch screens (F-023). */
@@ -484,7 +485,7 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
 /* ---------- Log ---------- */
 .filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
 .filters button { cursor: pointer; border: 1px solid var(--edge); background: var(--btn); border-radius: var(--r-pill); padding: 4px 12px; font-size: var(--fs-sm); font-weight: 600; min-height: var(--ctl); color: var(--ink-soft); transition: background .2s, transform .15s; touch-action: manipulation; }
-.filters button:hover { background: var(--btn-hover); color: var(--ink); }
+@media (hover: hover) { .filters button:hover { background: var(--btn-hover); color: var(--ink); } }
 .filters button:active { transform: scale(.95); background: var(--btn-press); }
 .filters button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: transparent; }
 .filters .n { font-family: var(--mono); font-weight: 400; margin-left: 5px; opacity: .85; }
@@ -494,7 +495,7 @@ html:not(.light) .rule:hover { background: rgba(255, 255, 255, .05); }
    three have fixed widths (in px, so the heading row lines up) and a row
    reads as one line on wide screens (F-025). */
 .log-row { display: grid; grid-template-columns: 74px minmax(0, 250px) minmax(0, 275px) minmax(120px, 1fr); gap: 0 16px; align-items: baseline; align-content: center; min-height: var(--ctl); width: 100%; text-align: left; cursor: pointer; border: 0; border-bottom: 1px solid var(--well-edge); background: none; padding: 7px 12px; transition: background .15s; }
-.log-row:hover { background: var(--btn); }
+@media (hover: hover) { .log-row:hover { background: var(--btn); } }
 .log-row:active { background: var(--btn-press); }
 .log-row:focus-visible { outline-offset: -2px; }
 .log-row.head { position: sticky; top: 0; z-index: 2; min-height: 0; cursor: default; font-size: var(--fs-xs); font-weight: 600; text-transform: uppercase; letter-spacing: .12em; color: var(--ink-soft); background: rgba(var(--tint), .92); }
@@ -562,4 +563,25 @@ body.has-copybar .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
   .log-pos { order: 1; }
   .log-rule { order: 2; text-align: right; }
   .rule { padding: 9px 2px; }
+}
+
+/* ---------- Web basics (rules v1.16–v1.17, WEB.md points 4–8) ---------- */
+/* Separator dots and arrows sit centred on the text; checked in Bricolage Grotesque and JetBrains Mono. */
+.sym { position: relative; display: inline-block; }
+.sym.arrow { top: -0.06em; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* Numbers that do not jump, text centred in small badges. */
+.counters, .result, #rulesOn, .rule .count, .g-count, .log-pos, .filters .n, .copybar-info { font-variant-numeric: tabular-nums; }
+.rule .count, .g-count, .filters .n { text-box: trim-both cap alphabetic; }
+.rule .count { display: inline-flex; align-items: center; justify-content: center; }
+/* Long words wrap and hyphenate. */
+body { overflow-wrap: break-word; }
+.hero p, .rule-desc, .note, .group-note, .empty, .foot p, .result, .start-hint { hyphens: auto; -webkit-hyphens: auto; }
+/* At least 16px in every text field and dropdown, so phones do not zoom in. */
+textarea.well, select:not([multiple]):not([size]), .preset-form-row input { font-size: max(16px, 1em); }
+/* A long press on a button does not select its text or open the system menu. */
+button, summary, .seg button, .gbtn { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+/* Body text at least 16px on phones. */
+@media (max-width: 760px) {
+  :root { --fs-md: 16px; }
 }

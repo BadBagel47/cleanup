@@ -15,7 +15,24 @@ function el(tag, cls, text) {
   return node;
 }
 const fmt = (n) => n.toLocaleString('en-US');
-const plural = (n, one, many = one + 's') => `${fmt(n)} ${n === 1 ? one : many}`;
+const plural = (n, one, many = one + 's') => `${fmt(n)}\u00A0${n === 1 ? one : many}`;
+
+/** A decorative separator dot, centred on the text and skipped by screen readers. */
+const dot = () => { const s = el('span', 'sym', '\u00B7'); s.setAttribute('aria-hidden', 'true'); return s; };
+
+/** Text with each " → " shown as a centred arrow that screen readers read as "to". */
+function withArrows(text) {
+  const frag = document.createDocumentFragment();
+  text.split(' \u2192 ').forEach((part, i) => {
+    if (i) {
+      const arrow = el('span', 'sym arrow', '\u2192');
+      arrow.setAttribute('aria-hidden', 'true');
+      frag.append(' ', arrow, el('span', 'sr-only', 'to'), ' ');
+    }
+    frag.append(part);
+  });
+  return frag;
+}
 
 const input = $('input');
 const output = $('output');
@@ -153,7 +170,8 @@ function syncSettings() {
     document.querySelector(`[data-group="${group.id}"]`).textContent = `${n}/${group.rules.length}`;
   }
   const cur = currentPreset(settings, ui.preset, custom);
-  $('rulesOn').textContent = `${cur.label}${cur.changed ? ' (changed)' : ''} \u00B7 ${on} of ${RULES.length} rules on`;
+  $('rulesOn').textContent = '';
+  $('rulesOn').append(`${cur.label}${cur.changed ? ' (changed)' : ''} `, dot(), ` ${on} of ${RULES.length}\u00A0rules on`);
   fillPresetSelects(cur);
 }
 
@@ -400,7 +418,7 @@ function setCounter(node, lines, chars, dLines, dChars) {
     if (delta) node.append(` (${delta > 0 ? '+' : '\u2212'}${fmt(Math.abs(delta))})`);
   };
   part(lines, 'line', dLines);
-  node.append(' \u00B7 ');
+  node.append(' ', dot(), ' ');
   part(chars, 'character', dChars);
 }
 
@@ -429,7 +447,7 @@ function updateFlow() {
     return;
   }
   line.append(el('b', null, `${plural(n, 'thing')} cleaned`));
-  line.append(' \u00B7 ');
+  line.append(' ', dot(), ' ');
   const link = el('a', null, 'see what changed');
   link.href = '#compare';
   line.append(link);
@@ -713,7 +731,10 @@ function describeText(text, frag) {
     if (cp === 0x20) { glyph.textContent = ''; const c = el('span', 'chip ws'); c.dataset.l = '\u00B7'; glyph.append(c); }
     const info = el('div');
     info.append(el('div', 't-name', nameOf(cp) || (namesReady() ? 'Unnamed character' : 'Looking up the name\u2026')));
-    info.append(el('div', 't-meta', `${hex(cp)} \u00B7 ${typeOf(cp)}${n > 1 ? ` \u00B7 ${fmt(n)} times` : ''}`));
+    const meta = el('div', 't-meta');
+    meta.append(hex(cp), ' ', dot(), ' ', typeOf(cp));
+    if (n > 1) meta.append(' ', dot(), ` ${fmt(n)}\u00A0times`);
+    info.append(meta);
     row.append(glyph, info);
     frag.append(row);
   }
@@ -1063,7 +1084,7 @@ function fetchLogNames() {
       const change = result.changes[Number(row.dataset.c)];
       if (!name || !change) continue;
       const text = describeChange(change);
-      if (name.textContent !== text) name.textContent = text;
+      if (name.dataset.text !== text) { name.textContent = ''; name.append(withArrows(text)); name.dataset.text = text; }
     }
   });
 }
@@ -1122,7 +1143,7 @@ function renderMoreLog() {
     const row = el('button', 'log-row');
     row.type = 'button';
     row.dataset.c = c.ci;
-    row.append(el('span', 'log-pos', `${fmt(c.line)}:${fmt(c.col)}`), logSnippet(c), el('span', 'log-name', describeChange(c)), el('span', 'log-rule', c.rules.map(ruleLabel).join(', then ')));
+    row.append(el('span', 'log-pos', `${fmt(c.line)}:${fmt(c.col)}`), logSnippet(c), (() => { const n = el('span', 'log-name'); n.dataset.text = describeChange(c); n.append(withArrows(n.dataset.text)); return n; })(), el('span', 'log-rule', c.rules.map(ruleLabel).join(', then ')));
     frag.append(row);
   }
   list.append(frag);
@@ -1290,6 +1311,8 @@ input.addEventListener('input', schedule);
 
 function syncChrome() {
   const light = root.classList.contains('light');
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', light ? '#f6e3c5' : '#0d1b2a');
+  root.style.colorScheme = light ? 'light' : 'dark';
   const paused = root.classList.contains('paused');
   $('themeBtn').setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
   $('motionBtn').setAttribute('aria-pressed', String(paused));

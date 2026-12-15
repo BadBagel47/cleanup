@@ -35,9 +35,11 @@ function readStore() {
 function loadSettings() {
   const s = defaultSettings();
   const stored = readStore();
-  // The first version stored every rule. Emoji were removed by default then,
-  // so that old stored value is not treated as the visitor's own choice.
-  if (stored.v !== 2 && stored.rules?.emoji === true) delete stored.rules.emoji;
+  // The first version stored every rule, so its stored values for rules whose
+  // default has changed since are not the visitor's own choice.
+  if (stored.v !== 2 && stored.rules) {
+    for (const id of ['emoji', 'quotes', 'dashes', 'ellipsis']) if (stored.rules[id] === true) delete stored.rules[id];
+  }
   for (const r of RULES) {
     if (typeof stored.rules?.[r.id] === 'boolean') s.rules[r.id] = stored.rules[r.id];
     if (r.option) {

@@ -351,7 +351,7 @@ const unusualSpaces = rx(/[\u00A0\u1680\u2000-\u200A\u202F\u205F\u3000\u3164\uFF
 // A space between a word and the punctuation that ends it: "a sentence !".
 // Smileys such as :) and runs of dots are left alone.
 const spaceBeforePunct = rx(
-  /(?<=[\p{L}\p{N}"')\]\u00BB\u201D\u2019%\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u20E3])[ \t]+(?=(?:[!?]+|[,.](?![.,])|[;:])(?:\s|$|["'\u00BB\u201D\u2019]|(?<![;:])[)\]]))/gu,
+  /(?<=[\p{L}\p{N}"')\]\u00BB\u201D\u2019\u2026%\p{Extended_Pictographic}\p{Emoji_Modifier}\uFE0F\u20E3])[ \t]+(?=(?:[!?]+|[,.](?![.,])|[;:])(?:\s|$|["'\u00BB\u201D\u2019]|(?<![;:])[)\]]))/gu,
   '',
 );
 
@@ -440,16 +440,16 @@ export const RULES = [
   { id: 'homoglyphs', group: 'letters', on: true, label: 'Look-alike letters',
     desc: 'Replaces Cyrillic and Greek letters that look like Latin ones (а, е, о, Α, Β) inside words that otherwise use Latin letters.',
     passes: [homoglyphs] },
-  { id: 'quotes', group: 'typography', on: true, label: 'Curly quotes',
+  { id: 'quotes', group: 'extra', on: false, label: 'Curly quotes',
     desc: 'Turns curly and angled quotation marks and apostrophes (“ ” ‘ ’ « ») into straight ones (" and \').',
     passes: [quotes] },
   { id: 'hyphens', group: 'typography', on: true, label: 'Special hyphens',
     desc: 'Turns the Unicode hyphen and the non-breaking hyphen into the normal hyphen on the keyboard.',
     passes: [hyphens] },
-  { id: 'dashes', group: 'typography', on: true, label: 'Long dashes',
+  { id: 'dashes', group: 'extra', on: false, label: 'Long dashes',
     desc: 'Turns en dashes, em dashes and the minus sign (– — −) into a plain hyphen.',
     passes: [dashes] },
-  { id: 'ellipsis', group: 'typography', on: true, label: 'Ellipsis character',
+  { id: 'ellipsis', group: 'extra', on: false, label: 'Ellipsis character',
     desc: 'Turns the single ellipsis character (…) into three dots.',
     passes: [ellipsis] },
   { id: 'accents', group: 'extra', on: false, label: 'Accents',
@@ -532,14 +532,14 @@ export const GROUPS = [
   { id: 'letters', label: 'Letters',
     rules: ['normalize', 'ligatures', 'fullwidth', 'fancyLetters', 'combiningDecor', 'homoglyphs'] },
   { id: 'typography', label: 'Typography',
-    rules: ['quotes', 'hyphens', 'dashes', 'ellipsis', 'bullets'] },
+    rules: ['hyphens', 'bullets'] },
   { id: 'markup', label: 'Markup and links',
     rules: ['htmlTags', 'htmlEntities', 'markdown', 'urlTracking'] },
   { id: 'symbols', label: 'Symbols and leftovers',
     rules: ['replacementChar', 'privateUse'] },
   { id: 'extra', label: 'Stronger clean-up (off by default)',
-    note: 'These change real text: they remove emoji, letters such as \u00E5, \u00E4 and \u00F6, or the breaks between paragraphs. Switch one on when you need it.',
-    rules: ['emoji', 'accents', 'asciiOnly', 'removeBlankLines', 'joinLines'] },
+    note: 'These change text that is not broken: typography, emoji, letters such as \u00E5, \u00E4 and \u00F6, or paragraph breaks.',
+    rules: ['quotes', 'dashes', 'ellipsis', 'emoji', 'accents', 'asciiOnly', 'removeBlankLines', 'joinLines'] },
 ];
 
 const RULE_INDEX = new Map(RULES.map((r, i) => [r.id, i]));

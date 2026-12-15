@@ -26,7 +26,7 @@ Prioritised for: the user's latest wishes.
 ## Open
 
 ### F-026 – Long dashes off by default
-Status: Pågår (2026-12-15, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-15. Long dashes, Curly quotes and Ellipsis character are off by default and sit in "Stronger clean-up (off by default)"; Typography keeps Special hyphens and Bullet symbols. Visitors whose settings were stored by the very first version get the new defaults; anyone who switched a rule on later keeps it. Also: the space before punctuation after an ellipsis ("wait… !") is removed.
 Priority: High
 The user (2026-12-15): "– rättades till -. Det borde inte vara standard, vad är det för inställning?" The rule is "Long dashes" (Typography), on by default since the owner asked for all rules on (2026-11-18). Change: off by default and moved to the last group "Stronger clean-up (off by default)" (decision D-010: rules that are off by default live there; a test checks it). Visitors who switched it on themselves keep their choice; everyone else gets the new default (only own changes are stored). Open question on Curly quotes and Ellipsis in Proposed runs.
 

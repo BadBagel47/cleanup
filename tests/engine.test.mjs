@@ -45,7 +45,7 @@ test('every rule is listed in exactly one group and has a label and description'
 test('the rules that are off by default are exactly the last group', () => {
   const s = defaultSettings();
   const off = Object.keys(s.rules).filter((id) => !s.rules[id]).sort();
-  assert.deepEqual(off, ['accents', 'asciiOnly', 'emoji', 'joinLines', 'removeBlankLines']);
+  assert.deepEqual(off, ['accents', 'asciiOnly', 'dashes', 'ellipsis', 'emoji', 'joinLines', 'quotes', 'removeBlankLines']);
   const last = GROUPS[GROUPS.length - 1];
   assert.deepEqual([...last.rules].sort(), off);
   assert.ok(last.note);
@@ -121,6 +121,7 @@ test('spaces before punctuation', () => {
   assert.equal(f('detta \u00E4r en mening !'), 'detta \u00E4r en mening!');
   assert.equal(f('one , two ; three : four . Five ?'), 'one, two; three: four. Five?');
   assert.equal(f('really ?!'), 'really?!');
+  assert.equal(f('wait\u2026 !'), 'wait\u2026!');
   assert.equal(f('great \u{1F44D}\u{1F3FD} !'), 'great \u{1F44D}\u{1F3FD}!');
   assert.equal(f('"quoted" .'), '"quoted".');
   // left alone: smileys, runs of dots, decimals, names starting with a dot

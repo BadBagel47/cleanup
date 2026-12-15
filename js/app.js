@@ -3,6 +3,7 @@
 
 import { RULES, GROUPS, ruleById, defaultSettings, clean, outputRangeToOriginal, countLines } from './engine.js';
 import { buildModel, collapseUnchanged } from './diffmodel.js';
+import { BUILTIN_PRESETS, resolvePreset, currentPreset, loadCustom, storeCustom, nameProblem, snapshot, customId, cleanName } from './presets.js';
 import { visualize, visualizeText, tally, typeOf, nameOf, hex, loadNames, namesReady } from './chars.js';
 import { describeChange, contextOf } from './logtext.js';
 
@@ -51,6 +52,7 @@ function loadSettings() {
 }
 
 let settings = loadSettings();
+let custom = loadCustom(readStore().presets);
 const ui = { view: null, onlyChanged: false, theme: null, motion: true, ...(readStore().ui || {}) };
 if (ui.view !== 'side' && ui.view !== 'unified') ui.view = narrow() ? 'unified' : 'side';
 
@@ -61,7 +63,7 @@ function save() {
     const defaults = defaultSettings();
     const rules = {};
     for (const r of RULES) if (settings.rules[r.id] !== defaults.rules[r.id]) rules[r.id] = settings.rules[r.id];
-    localStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, rules, options: settings.options, ui }));
+    localStorage.setItem(STORE_KEY, JSON.stringify({ v: 2, rules, options: settings.options, ui, presets: storeCustom(custom) }));
   } catch { /* storage unavailable: the page works without it */ }
 }
 
@@ -150,7 +152,167 @@ function syncSettings() {
     on += n;
     document.querySelector(`[data-group="${group.id}"]`).textContent = `${n}/${group.rules.length}`;
   }
-  $('rulesOn').textContent = `${on} of ${RULES.length} rules on`;
+  const cur = currentPreset(settings, ui.preset, custom);
+  $('rulesOn').textContent = `${cur.label}${cur.changed ? ' (changed)' : ''} \u00B7 ${on} of ${RULES.length} rules on`;
+  fillPresetSelects(cur);
+}
+
+// ------------------------------------------------------------- presets (F-028)
+
+function fillPresetSelects(cur) {
+  for (const select of document.querySelectorAll('[data-preset-select]')) {
+    select.textContent = '';
+    if (cur.changed) {
+      const o = el('option', null, `${cur.label} (changed)`);
+      o.value = '';
+      o.disabled = true;
+      select.append(o);
+    }
+    const ready = el('optgroup');
+    ready.label = 'Ready-made';
+    for (const p of BUILTIN_PRESETS) {
+      const o = el('option', null, p.label);
+      o.value = p.id;
+      ready.append(o);
+    }
+    select.append(ready);
+    if (custom.length) {
+      const mine = el('optgroup');
+      mine.label = 'Your presets';
+      for (const p of custom) {
+        const o = el('option', null, p.name);
+        o.value = customId(p.name);
+        mine.append(o);
+      }
+      select.append(mine);
+    }
+    select.value = cur.changed ? '' : cur.id;
+  }
+  renderMyPresets();
+}
+
+function applyPreset(id) {
+  const p = resolvePreset(id, custom);
+  if (!p) return;
+  settings = p.settings;
+  ui.preset = id;
+  settingsChanged();
+}
+for (const select of document.querySelectorAll('[data-preset-select]')) {
+  select.addEventListener('change', () => applyPreset(select.value));
+}
+
+function showSaveForm(open) {
+  $('saveForm').hidden = !open;
+  $('savePresetBtn').setAttribute('aria-expanded', String(open));
+  $('saveError').hidden = true;
+  if (open) {
+    $('presetName').value = '';
+    $('presetName').focus();
+  }
+}
+$('savePresetBtn').addEventListener('click', () => showSaveForm($('saveForm').hidden));
+$('saveCancel').addEventListener('click', () => { showSaveForm(false); $('savePresetBtn').focus(); });
+$('saveForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const problem = nameProblem($('presetName').value, custom);
+  if (problem) {
+    $('saveError').textContent = problem;
+    $('saveError').hidden = false;
+    $('presetName').setAttribute('aria-invalid', 'true');
+    $('presetName').focus();
+    return;
+  }
+  const name = cleanName($('presetName').value);
+  custom.push({ name, settings: snapshot(settings) });
+  ui.preset = customId(name);
+  $('presetName').removeAttribute('aria-invalid');
+  showSaveForm(false);
+  save();
+  syncSettings();
+  toast(`Saved "${name}"`);
+});
+$('presetName').addEventListener('input', () => { $('saveError').hidden = true; $('presetName').removeAttribute('aria-invalid'); });
+
+function renderMyPresets() {
+  const list = $('myPresetList');
+  list.textContent = '';
+  $('myPresets').hidden = !custom.length;
+  custom.forEach((p, index) => {
+    const li = el('li', 'my-preset');
+    li.append(el('span', 'my-name', p.name));
+    const rename = el('button', 'gbtn small', 'Rename');
+    rename.type = 'button';
+    rename.setAttribute('aria-label', `Rename ${p.name}`);
+    rename.addEventListener('click', () => startRename(li, index));
+    const del = el('button', 'gbtn small', 'Delete');
+    del.type = 'button';
+    del.setAttribute('aria-label', `Delete ${p.name}`);
+    del.addEventListener('click', () => deletePreset(index));
+    li.append(rename, del);
+    list.append(li);
+  });
+}
+
+function startRename(li, index) {
+  const old = custom[index].name;
+  li.textContent = '';
+  const form = el('form', 'preset-form-row');
+  form.noValidate = true;
+  const field = el('input');
+  field.type = 'text';
+  field.maxLength = 40;
+  field.value = old;
+  field.autocomplete = 'off';
+  field.setAttribute('enterkeyhint', 'done');
+  field.setAttribute('aria-label', `New name for ${old}`);
+  const ok = el('button', 'gbtn small primary', 'Save');
+  ok.type = 'submit';
+  const cancel = el('button', 'gbtn small', 'Cancel');
+  cancel.type = 'button';
+  const error = el('p', 'form-error');
+  error.setAttribute('role', 'alert');
+  error.hidden = true;
+  form.append(field, ok, cancel);
+  li.append(form, error);
+  field.focus();
+  field.select();
+  cancel.addEventListener('click', () => renderMyPresets());
+  field.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.preventDefault(); renderMyPresets(); } });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const problem = nameProblem(field.value, custom, old);
+    if (problem) {
+      error.textContent = problem;
+      error.hidden = false;
+      field.setAttribute('aria-invalid', 'true');
+      field.focus();
+      return;
+    }
+    const name = cleanName(field.value);
+    custom[index].name = name;
+    if (ui.preset === customId(old)) ui.preset = customId(name);
+    save();
+    syncSettings();
+  });
+}
+
+function deletePreset(index) {
+  const [removed] = custom.splice(index, 1);
+  const wasCurrent = ui.preset === customId(removed.name);
+  if (wasCurrent) ui.preset = null;
+  save();
+  syncSettings();
+  toast(`Deleted "${removed.name}"`, {
+    label: 'Undo',
+    run: () => {
+      if (nameProblem(removed.name, custom)) return;
+      custom.splice(Math.min(index, custom.length), 0, removed);
+      if (wasCurrent) ui.preset = customId(removed.name);
+      save();
+      syncSettings();
+    },
+  });
 }
 
 function settingsChanged() {
@@ -166,15 +328,25 @@ $('rules').addEventListener('change', (e) => {
   else return;
   settingsChanged();
 });
-$('presetDefault').addEventListener('click', () => { settings = defaultSettings(); settingsChanged(); });
-$('presetAll').addEventListener('click', () => { for (const r of RULES) settings.rules[r.id] = true; settingsChanged(); });
-$('presetNone').addEventListener('click', () => { for (const r of RULES) settings.rules[r.id] = false; settingsChanged(); });
 $('forgetBtn').addEventListener('click', () => {
+  let before = null;
+  try { before = localStorage.getItem(STORE_KEY); localStorage.removeItem(STORE_KEY); } catch { /* nothing stored */ }
+  const keep = { settings, custom, preset: ui.preset };
   settings = defaultSettings();
+  custom = [];
+  ui.preset = 'standard';
   syncSettings();
-  try { localStorage.removeItem(STORE_KEY); } catch { /* nothing stored */ }
-  process();
-  toast('Settings forgotten and back to standard');
+  process(true);
+  toast('Settings and presets forgotten', {
+    label: 'Undo',
+    run: () => {
+      ({ settings, custom } = keep);
+      ui.preset = keep.preset;
+      if (before !== null) { try { localStorage.setItem(STORE_KEY, before); } catch { /* storage unavailable */ } }
+      syncSettings();
+      process(true);
+    },
+  });
 });
 
 // ------------------------------------------------------------- cleaning
@@ -996,12 +1168,20 @@ function logAsText() {
 // ------------------------------------------------- buttons and helpers
 
 let toastTimer = 0;
-function toast(message) {
+/** A short message; with `action` ({ label, run }) it carries a button, e.g. Undo. */
+function toast(message, action) {
   const node = $('toast');
-  node.textContent = message;
+  node.textContent = '';
+  node.append(el('span', null, message));
+  if (action) {
+    const b = el('button', 'toast-action', action.label);
+    b.type = 'button';
+    b.addEventListener('click', () => { node.hidden = true; action.run(); });
+    node.append(b);
+  }
   node.hidden = false;
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { node.hidden = true; }, 2200);
+  toastTimer = setTimeout(() => { node.hidden = true; }, action ? 6000 : 2200);
 }
 
 const CHECK = '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
@@ -1075,7 +1255,12 @@ const SAMPLE = [
 
 $('sampleBtn').addEventListener('click', () => setInput(SAMPLE));
 $('startSample').addEventListener('click', () => setInput(SAMPLE));
-$('clearBtn').addEventListener('click', () => { setInput(''); input.focus(); });
+$('clearBtn').addEventListener('click', () => {
+  const before = input.value;
+  setInput('');
+  input.focus();
+  toast('Text cleared', { label: 'Undo', run: () => setInput(before) });
+});
 async function pasteFromClipboard() {
   try {
     const text = await navigator.clipboard.readText();

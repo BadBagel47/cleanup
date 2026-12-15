@@ -91,7 +91,10 @@
             <button type="button" class="gbtn small" id="downloadBtn">Download</button>
           </div>
         </div>
-        <p class="result" id="result" aria-live="polite" hidden></p>
+        <div class="result-row">
+          <label class="preset-pick"><span>Preset</span><select id="presetQuick" data-preset-select></select></label>
+          <p class="result" id="result" aria-live="polite" hidden></p>
+        </div>
         <textarea id="output" class="well" aria-labelledby="outputLabel" readonly spellcheck="false" placeholder="The cleaned text shows up here"></textarea>
         <div class="counters" id="outputCount" aria-live="polite">0 lines · 0 characters</div>
       </div>
@@ -104,14 +107,26 @@
         <button type="button" class="gbtn small settings-toggle" id="settingsToggle" aria-expanded="false" aria-controls="settingsBody">Change</button>
       </div>
       <div class="settings-body" id="settingsBody">
-      <div class="presets" role="group" aria-label="Quick choices">
-        <button type="button" class="gbtn small" id="presetDefault">Standard</button>
-        <button type="button" class="gbtn small" id="presetAll">All on</button>
-        <button type="button" class="gbtn small" id="presetNone">All off</button>
+      <div class="presets">
+        <label class="preset-pick"><span>Preset</span><select id="presetSelect" data-preset-select></select></label>
+        <button type="button" class="gbtn small" id="savePresetBtn" aria-expanded="false" aria-controls="saveForm">Save as preset</button>
+      </div>
+      <form class="preset-form" id="saveForm" hidden novalidate>
+        <label for="presetName">Name for these settings</label>
+        <div class="preset-form-row">
+          <input id="presetName" type="text" maxlength="40" autocomplete="off" autocapitalize="sentences" enterkeyhint="done" spellcheck="false">
+          <button type="submit" class="gbtn small primary">Save</button>
+          <button type="button" class="gbtn small" id="saveCancel">Cancel</button>
+        </div>
+        <p class="form-error" id="saveError" role="alert" hidden></p>
+      </form>
+      <div class="my-presets" id="myPresets" hidden>
+        <h3>Your presets</h3>
+        <ul id="myPresetList"></ul>
       </div>
       <div id="rules"></div>
-      <p class="note">Your choices are remembered in this browser only. Your text is never saved or sent anywhere.</p>
-      <button type="button" class="gbtn small" id="forgetBtn">Forget my settings</button>
+      <p class="note">Your choices and presets are remembered in this browser only. Your text is never saved or sent anywhere.</p>
+      <button type="button" class="gbtn small" id="forgetBtn">Forget my settings and presets</button>
       </div>
     </aside>
 

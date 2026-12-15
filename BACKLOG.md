@@ -12,16 +12,7 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-Prioritised for: the user's latest wishes.
-
-- **A** – strong model, medium level – Typography rules off by default
-  - F-026 – Switch "Long dashes" off by default and move it to the group "Stronger clean-up (off by default)", so a standard wash keeps – and —
-  - Approved 2026-12-15 ("Kör alla rek och anpassning"). Question (F-026): also "Curly quotes" and "Ellipsis character", which likewise replace correct typography? Recommendation: yes, all three.
-- **B** – strong model, high level – Presets for quick switching (builds on A)
-  - F-028 – Ready-made presets plus your own saved presets, chosen with one tap next to the clean text and in the settings, so switching between kinds of text takes a second
-  - Approved 2026-12-15 with the recommendations. Question (F-028): which ready-made presets? Recommendation: Standard (today's defaults), Gentle (only invisible and broken characters, keeps layout and typography), From PDF (Standard + join broken lines), Plain ASCII (everything, including accents, emoji and typography), plus All on / All off as today.
-  - Question (F-028): can visitors save their own presets with a name (kept in this browser only, like the settings)? Recommendation: yes, with rename and delete.
-  - Question (F-028): where does the quick switch sit? Recommendation: a compact "Preset: Standard" choice in the clean-text header (always in view, also on phones) and the same list at the top of the settings; when a switch is changed by hand it reads "Standard (changed)".
+Nothing ready to run (rules adaptation 1.1 and 1.2 in progress, see HANDOFF.md).
 
 ## Open
 
@@ -31,7 +22,7 @@ Priority: High
 The user (2026-12-15): "– rättades till -. Det borde inte vara standard, vad är det för inställning?" The rule is "Long dashes" (Typography), on by default since the owner asked for all rules on (2026-11-18). Change: off by default and moved to the last group "Stronger clean-up (off by default)" (decision D-010: rules that are off by default live there; a test checks it). Visitors who switched it on themselves keep their choice; everyone else gets the new default (only own changes are stored). Open question on Curly quotes and Ellipsis in Proposed runs.
 
 ### F-028 – Presets for quick switching
-Status: Pågår (2026-12-15, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-15. A "Preset" choice under the clean-text heading and at the top of the settings, both in sync: ready-made Standard, Gentle (only invisible and broken characters), From PDF (Standard + join broken lines), Plain ASCII (everything except removing empty lines and joining lines, with NFKC), All on, All off; plus the visitor's own presets ("Save as preset" with a name, rename, delete with Undo), kept in this browser with the settings. A preset changed by hand shows as "Standard (changed)"; the settings heading reads e.g. "Standard · 32 of 40 rules on". "Forget my settings and presets" and Clear also got Undo.
 Priority: High
 The user (2026-12-15): "Vi skulle behöva kunna göra presets på Cleanup också. Så att att man snabbt kan skifta". Today there are only the buttons Standard, All on and All off inside the settings. Proposal: ready-made presets for common kinds of text, the visitor's own named presets saved in this browser (settings only, never text, as decided for F-007), and a quick switch in the clean-text header as well as in the settings; a preset that has been changed by hand shows as changed. Open questions in Proposed runs. Builds on F-026, since the defaults decide what "Standard" contains.
 

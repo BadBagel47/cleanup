@@ -42,11 +42,13 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## Pending adaptation
 
-Rules v1.15–v1.17 (read 2026-12-15). Waiting for the owner's go-ahead (adaptation plan shown in the chat 2026-12-15):
+Rules v1.15–v1.17 (read 2026-12-15). Approved by the owner 2026-12-15, in progress (branch claude/wizardly-euler-xwoz5h):
 - 1.1 Web basics added in WEB.md points 4–6 and 8 that this page lacks: symbols in interface text (→, ·) centred or replaced by SVG, with text alternatives; equal-width digits in counters and hyphenation of long words; hover effects only for mice, `theme-color` per theme, 16px text in all text fields (desktop boxes are 15px), no text selection on long press of buttons; quality-bar check (body text 16px on phones).
 - 1.2 WEB.md point 3: the glass theme here is a one-time copy made 2026-11-18 from the owner's artifact "Glaseffekt – exempel" (see Design reference). Ask the trythis-design session whether the shared glass theme exists; if it does, plan the switch as a backlog item.
 
 ## Decisions
+
+- 2026-12-15 (owner, "Kör alla rek och anpassning"): Long dashes, Curly quotes and Ellipsis character are off by default and live in the "Stronger clean-up (off by default)" group (F-026). Presets (F-028): ready-made Standard, Gentle, From PDF, Plain ASCII, All on, All off; visitors can save, rename and delete their own named presets in this browser only; a quick "Preset" choice in the clean-text header and the same list in the settings, showing "(changed)" after a manual change. Rules adaptation 1.1 (web basics points 4–8) and 1.2 (ask trythis-design about the shared glass theme) approved.
 
 - 2026-12-09 (owner, "Kör alla rek" on the design review): soften the colour blobs and keep the diagonal stripes; hide the comparison and the log until there is text; on narrow screens the settings fold into one row that opens in place; a Copy bar at the bottom on phones, only when there is a result and the normal Copy button is out of view.
 

@@ -42,7 +42,7 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## Pending adaptation
 
-- 1.2 (approved 2026-12-15): asked the trythis-design session on 2026-12-15 whether the shared glass theme exists (WEB.md point 3). Waiting for its answer; a switch becomes its own backlog item. The glass theme here is a one-time copy from the owner's artifact "Glaseffekt – exempel" made 2026-11-18 (see Design reference).
+- 1.2 (approved 2026-12-15): trythis-design answered 2026-12-15: the shared glass theme does not exist yet (its F-001, built after base design v1). It will be a versioned CSS file (/v1/) with variables and presets; the moving backdrop (blobs and stripes) is not part of it, so Cleanup keeps its own backdrop. Our values (glass opacity, blur, colours, type scale, radii) were sent as input. When trythis-design reports the theme published, add the switch as a backlog item.
 
 ## Decisions
 

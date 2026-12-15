@@ -12,11 +12,21 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-Nothing open.
+Prioritised for: the user's latest wish.
+
+- **A** – strong model, medium level – Typography rules off by default
+  - F-026 – Switch "Long dashes" off by default and move it to the group "Stronger clean-up (off by default)", so a standard wash keeps – and —
+  - Question (F-026): also "Curly quotes" and "Ellipsis character", which likewise replace correct typography (“ ” ‘ ’ and …) rather than junk? Recommendation: yes, all three; a standard wash then only removes what is broken or invisible.
 
 ## Open
 
-Nothing open.
+### F-026 – Long dashes off by default
+Priority: High
+The user (2026-12-15): "– rättades till -. Det borde inte vara standard, vad är det för inställning?" The rule is "Long dashes" (Typography), on by default since the owner asked for all rules on (2026-11-18). Change: off by default and moved to the last group "Stronger clean-up (off by default)" (decision D-010: rules that are off by default live there; a test checks it). Visitors who switched it on themselves keep their choice; everyone else gets the new default (only own changes are stored). Open question on Curly quotes and Ellipsis in Proposed runs.
+
+### D-027 – Possible filler in the page text (rules v1.17)
+Priority: Low
+Found when adapting to rules v1.17 (no filler; a setting gets a description only when its name is not enough, in one short line). Candidates, not changed without a go-ahead: the rule descriptions under every switch (most are two lines; the 2026-12-09 review called them a strength, so this is a judgement call), and the hero intro under "Wash your text". Proposal: keep the hero; shorten rule descriptions to one line where the name already says most of it.
 
 ## Done
 

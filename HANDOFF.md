@@ -1,6 +1,6 @@
 # HANDOFF
 
-Rules version: v1.14
+Rules version: v1.17
 Inventory: 2026-11-18
 Project language: English (product text and README; default for new projects, the user has not chosen otherwise)
 
@@ -40,6 +40,12 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 - Details: pill-shaped sticky top bar, small uppercase section labels with wide letter spacing, buttons that lift on hover and shrink slightly when pressed, accent colour `#ff9f1c`.
 - The example page also shows twenty background scenes taken from a plugin. Their licence is unknown, so they are not used here.
 
+## Pending adaptation
+
+Rules v1.15–v1.17 (read 2026-12-15). Waiting for the owner's go-ahead (adaptation plan shown in the chat 2026-12-15):
+- 1.1 Web basics added in WEB.md points 4–6 and 8 that this page lacks: symbols in interface text (→, ·) centred or replaced by SVG, with text alternatives; equal-width digits in counters and hyphenation of long words; hover effects only for mice, `theme-color` per theme, 16px text in all text fields (desktop boxes are 15px), no text selection on long press of buttons; quality-bar check (body text 16px on phones).
+- 1.2 WEB.md point 3: the glass theme here is a one-time copy made 2026-11-18 from the owner's artifact "Glaseffekt – exempel" (see Design reference). Ask the trythis-design session whether the shared glass theme exists; if it does, plan the switch as a backlog item.
+
 ## Decisions
 
 - 2026-12-09 (owner, "Kör alla rek" on the design review): soften the colour blobs and keep the diagonal stripes; hide the comparison and the log until there is text; on narrow screens the settings fold into one row that opens in place; a Copy bar at the bottom on phones, only when there is a result and the normal Copy button is out of view.
@@ -57,12 +63,16 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## One-time actions
 
+- Pending 2026-12-15: check that CodeQL default setup is on for this public repo (rules v1.15): https://github.com/BadBagel47/cleanup/settings/security_analysis → Code scanning → CodeQL analysis → Set up → Default.
+
 - Done 2026-11-18: GitHub Pages turned on (Deploy from a branch, `main`, root).
 - Done 2026-12-01: "Enforce HTTPS" ticked by the owner for cleanup.trythis.one.
 - Dropped 2026-11-30 (F-011): a Cloudflare token for this repo. DNS records for trythis.one are created from BadBagel47/trythis-infra; no project repo gets DNS rights (owner's decision).
 - Proposed 2026-11-19, waiting for the user: let agents turn on "Enforce HTTPS" for GitHub Pages in all the user's repos. Agents have no tool for Pages settings, and as far as known the Actions token cannot change them (the API needs the Administration and Pages permissions; GitHub's docs were not reachable from the session to confirm). Proposal: one fine-grained token (all repos, Pages + Administration read/write) stored as a secret in one central repo, and a scheduled workflow there that turns on "Enforce HTTPS" wherever a custom domain has its certificate. Risk: Administration write is a broad permission (repository settings, including deleting a repository). Where the workflow lives is for the user to decide; it concerns all repos, so it belongs with agent-rules rather than in this repo.
 
 ## Environment notes
+
+- 2026-12-15: Security (rules v1.15): Dependabot alerts readable, none open; secret scanning and push protection are on; Dependabot security updates on. Code scanning (CodeQL) could not be read from the session (no access); the owner is asked to check it once (One-time actions).
 
 - 2026-11-18 (Claude Code cloud session): GitHub access is limited to this repo; pushing to `main` works. The shared rules are read over the public raw links. No `gh` CLI; GitHub is reached through the session's GitHub tools, which have nothing for turning on Pages. Chromium with Playwright is available for checking the page, including phone-sized screens. https://badbagel47.github.io is reachable for checking the published page.
 - 2026-11-19: The environment now allows `*.trythis.one`, so cleanup.trythis.one can be checked from the session once its DNS record exists (bare trythis.one, public DNS lookup services and api.cloudflare.com are still blocked). No Cloudflare access in this session: no Cloudflare tool, no saved key, api.cloudflare.com refused (checked 2026-11-19, after the user said Cloudflare DNS had been set up for Claude with another agent).

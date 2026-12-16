@@ -27,6 +27,7 @@ Priority: High
 The user (2026-12-15): "Vi skulle behöva kunna göra presets på Cleanup också. Så att att man snabbt kan skifta". Today there are only the buttons Standard, All on and All off inside the settings. Proposal: ready-made presets for common kinds of text, the visitor's own named presets saved in this browser (settings only, never text, as decided for F-007), and a quick switch in the clean-text header as well as in the settings; a preset that has been changed by hand shows as changed. Open questions in Proposed runs. Builds on F-026, since the defaults decide what "Standard" contains.
 
 ### D-027 – Possible filler in the page text (rules v1.17)
+Status: Pågår (2026-12-16, branch claude/wizardly-euler-xwoz5h)
 Priority: Low
 Found when adapting to rules v1.17 (no filler; a setting gets a description only when its name is not enough, in one short line). Candidates, not changed without a go-ahead: the rule descriptions under every switch (most are two lines; the 2026-12-09 review called them a strength, so this is a judgement call), and the hero intro under "Wash your text". Proposal: keep the hero; shorten rule descriptions to one line where the name already says most of it.
 

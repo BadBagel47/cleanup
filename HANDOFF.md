@@ -46,6 +46,8 @@ The user asked for "temat med glas". It is the look of the user's own page "Glas
 
 ## Decisions
 
+- 2026-12-16 (owner, "Kör D-027 rek"): rule descriptions are cut to one short line where the name already says most of it; descriptions that explain exceptions (smileys, French punctuation, kept emoji and Arabic/Indic joiners, å ä ö) keep that part.
+
 - 2026-12-15 (owner, "Kör alla rek och anpassning"): Long dashes, Curly quotes and Ellipsis character are off by default and live in the "Stronger clean-up (off by default)" group (F-026). Presets (F-028): ready-made Standard, Gentle, From PDF, Plain ASCII, All on, All off; visitors can save, rename and delete their own named presets in this browser only; a quick "Preset" choice in the clean-text header and the same list in the settings, showing "(changed)" after a manual change. Rules adaptation 1.1 (web basics points 4–8) and 1.2 (ask trythis-design about the shared glass theme) approved.
 
 - 2026-12-09 (owner, "Kör alla rek" on the design review): soften the colour blobs and keep the diagonal stripes; hide the comparison and the log until there is text; on narrow screens the settings fold into one row that opens in place; a Copy bar at the bottom on phones, only when there is a result and the normal Copy button is out of view.

@@ -137,7 +137,8 @@ function ruleRow(rule) {
   box.type = 'checkbox';
   box.dataset.rule = rule.id;
   const text = el('span', 'rule-text');
-  text.append(el('span', 'rule-name', rule.label), el('span', 'rule-desc', rule.desc));
+  text.append(el('span', 'rule-name', rule.label));
+  if (rule.desc) text.append(el('span', 'rule-desc', rule.desc));
   const count = el('span', 'count');
   count.dataset.count = rule.id;
   count.hidden = true;

@@ -574,9 +574,10 @@ body.has-copybar .toast { bottom: calc(84px + env(safe-area-inset-bottom)); }
 .counters, .result, #rulesOn, .rule .count, .g-count, .log-pos, .filters .n, .copybar-info { font-variant-numeric: tabular-nums; }
 .rule .count, .g-count, .filters .n { text-box: trim-both cap alphabetic; }
 .rule .count { display: inline-flex; align-items: center; justify-content: center; }
+.rule .count[hidden] { display: none; }
 /* Long words wrap and hyphenate. */
 body { overflow-wrap: break-word; }
-.hero p, .rule-desc, .note, .group-note, .empty, .foot p, .result, .start-hint { hyphens: auto; -webkit-hyphens: auto; }
+.hero p, .note, .group-note, .empty, .foot p, .result, .start-hint { hyphens: auto; -webkit-hyphens: auto; }
 /* At least 16px in every text field and dropdown, so phones do not zoom in. */
 textarea.well, select:not([multiple]):not([size]), .preset-form-row input { font-size: max(16px, 1em); }
 /* A long press on a button does not select its text or open the system menu. */

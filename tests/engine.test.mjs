@@ -38,7 +38,9 @@ test('every rule is listed in exactly one group and has a label and description'
   const groupOf = new Map(listed);
   for (const r of RULES) {
     assert.equal(groupOf.get(r.id), r.group, r.id);
-    assert.ok(r.label && r.desc, r.id);
+    assert.ok(r.label, r.id);
+    // A description only when the name is not enough, in one short line (rules v1.17).
+    if (r.desc !== undefined) assert.ok(r.desc.length > 0 && r.desc.length <= 90, `${r.id}: ${r.desc.length} characters`);
   }
 });
 

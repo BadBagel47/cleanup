@@ -12,7 +12,7 @@ The user's additions during the first run (2026-11-18):
 
 ## Proposed runs
 
-Nothing ready to run (rules adaptation 1.1 and 1.2 in progress, see HANDOFF.md).
+Nothing open. Waiting for trythis-design to publish the shared glass theme (HANDOFF.md, Pending adaptation 1.2).
 
 ## Open
 
@@ -26,12 +26,12 @@ Done 2026-12-15. A "Preset" choice under the clean-text heading and at the top o
 Priority: High
 The user (2026-12-15): "Vi skulle behöva kunna göra presets på Cleanup också. Så att att man snabbt kan skifta". Today there are only the buttons Standard, All on and All off inside the settings. Proposal: ready-made presets for common kinds of text, the visitor's own named presets saved in this browser (settings only, never text, as decided for F-007), and a quick switch in the clean-text header as well as in the settings; a preset that has been changed by hand shows as changed. Open questions in Proposed runs. Builds on F-026, since the defaults decide what "Standard" contains.
 
+## Done
+
 ### D-027 – Possible filler in the page text (rules v1.17)
-Status: Pågår (2026-12-16, branch claude/wizardly-euler-xwoz5h)
+Done 2026-12-16 ("Kör D-027 rek"). Rule descriptions cut to one short line, mostly an example ("ＡＢＣ１２３ becomes ABC123"); exceptions are kept (smileys and French spacing, emoji/Arabic/Indic joiners, flag emoji, å ä ö). Four rules whose names say it all have no description: Terminal colour codes, Tabs to spaces, Spaces at line starts, Empty lines at start and end. The hero intro is kept. A test caps descriptions at 90 characters. The settings list on a phone is about a fifth shorter. Also fixed: the per-rule counters showed "0" when there was no text (since 2026-12-15).
 Priority: Low
 Found when adapting to rules v1.17 (no filler; a setting gets a description only when its name is not enough, in one short line). Candidates, not changed without a go-ahead: the rule descriptions under every switch (most are two lines; the 2026-12-09 review called them a strength, so this is a judgement call), and the hero intro under "Wash your text". Proposal: keep the hero; shorten rule descriptions to one line where the name already says most of it.
-
-## Done
 
 ### F-025 – Log rows with context
 Done 2026-12-10. Each log row shows the change inside up to 8 characters of dimmed surrounding text and a plain name ("em dash → hyphen", "zero width space removed", "3 spaces removed"); the separate Became column is gone (the snippet shows both). Narrower columns on wide screens, three lines per row on phones. The copied log gains a Change column. Clicking a row still opens the mark.

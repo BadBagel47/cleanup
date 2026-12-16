@@ -16,17 +16,19 @@ Nothing open. Waiting for trythis-design to publish the shared glass theme (HAND
 
 ## Open
 
-### F-026 – Long dashes off by default
-Done 2026-12-15. Long dashes, Curly quotes and Ellipsis character are off by default and sit in "Stronger clean-up (off by default)"; Typography keeps Special hyphens and Bullet symbols. Visitors whose settings were stored by the very first version get the new defaults; anyone who switched a rule on later keeps it. Also: the space before punctuation after an ellipsis ("wait… !") is removed.
-Priority: High
-The user (2026-12-15): "– rättades till -. Det borde inte vara standard, vad är det för inställning?" The rule is "Long dashes" (Typography), on by default since the owner asked for all rules on (2026-11-18). Change: off by default and moved to the last group "Stronger clean-up (off by default)" (decision D-010: rules that are off by default live there; a test checks it). Visitors who switched it on themselves keep their choice; everyone else gets the new default (only own changes are stored). Open question on Curly quotes and Ellipsis in Proposed runs.
+Nothing open.
+
+## Done
 
 ### F-028 – Presets for quick switching
 Done 2026-12-15. A "Preset" choice under the clean-text heading and at the top of the settings, both in sync: ready-made Standard, Gentle (only invisible and broken characters), From PDF (Standard + join broken lines), Plain ASCII (everything except removing empty lines and joining lines, with NFKC), All on, All off; plus the visitor's own presets ("Save as preset" with a name, rename, delete with Undo), kept in this browser with the settings. A preset changed by hand shows as "Standard (changed)"; the settings heading reads e.g. "Standard · 32 of 40 rules on". "Forget my settings and presets" and Clear also got Undo.
 Priority: High
 The user (2026-12-15): "Vi skulle behöva kunna göra presets på Cleanup också. Så att att man snabbt kan skifta". Today there are only the buttons Standard, All on and All off inside the settings. Proposal: ready-made presets for common kinds of text, the visitor's own named presets saved in this browser (settings only, never text, as decided for F-007), and a quick switch in the clean-text header as well as in the settings; a preset that has been changed by hand shows as changed. Open questions in Proposed runs. Builds on F-026, since the defaults decide what "Standard" contains.
 
-## Done
+### F-026 – Long dashes off by default
+Done 2026-12-15. Long dashes, Curly quotes and Ellipsis character are off by default and sit in "Stronger clean-up (off by default)"; Typography keeps Special hyphens and Bullet symbols. Visitors whose settings were stored by the very first version get the new defaults; anyone who switched a rule on later keeps it. Also: the space before punctuation after an ellipsis ("wait… !") is removed.
+Priority: High
+The user (2026-12-15): "– rättades till -. Det borde inte vara standard, vad är det för inställning?" The rule is "Long dashes" (Typography), on by default since the owner asked for all rules on (2026-11-18). Change: off by default and moved to the last group "Stronger clean-up (off by default)" (decision D-010: rules that are off by default live there; a test checks it). Visitors who switched it on themselves keep their choice; everyone else gets the new default (only own changes are stored). Open question on Curly quotes and Ellipsis in Proposed runs.
 
 ### D-027 – Possible filler in the page text (rules v1.17)
 Done 2026-12-16 ("Kör D-027 rek"). Rule descriptions cut to one short line, mostly an example ("ＡＢＣ１２３ becomes ABC123"); exceptions are kept (smileys and French spacing, emoji/Arabic/Indic joiners, flag emoji, å ä ö). Four rules whose names say it all have no description: Terminal colour codes, Tabs to spaces, Spaces at line starts, Empty lines at start and end. The hero intro is kept. A test caps descriptions at 90 characters. The settings list on a phone is about a fifth shorter. Also fixed: the per-rule counters showed "0" when there was no text (since 2026-12-15).
